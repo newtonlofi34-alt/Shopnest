@@ -46,23 +46,6 @@
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
-    /* Firebase Status Indicator & Config Box */
-    .firebase-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: var(--warning-bg);
-      color: var(--warning);
-    }
-    .firebase-status-pill.connected {
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
     /* ==========================================================================
        2. RESET & BASE STYLES
        ========================================================================== */
@@ -1407,7 +1390,6 @@
         <button type="button" class="nav-btn" id="navHomeBtn">&#127968; <span class="hide-mobile">Store</span></button>
         <button type="button" class="nav-btn" id="navAccountBtn">&#128100; <span class="hide-mobile" id="navAccountLabel">Account</span></button>
         <button type="button" class="nav-btn" id="navAdminBtn">&#9881;&#65039; <span class="hide-mobile">Admin UI</span></button>
-        <button type="button" class="nav-btn" id="navFirebaseBtn">&#128293; <span class="hide-mobile" id="navFirebaseLabel">Firebase</span></button>
         <button type="button" class="nav-btn primary-pill" id="navCartBtn" aria-label="Open Shopping Cart">
           &#128722; <span class="hide-mobile">Cart</span>
           <span class="cart-badge" id="headerCartCount">0</span>
@@ -1949,84 +1931,6 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 6: FIREBASE SETUP & CONFIG ==================== -->
-    <section id="viewFirebase" class="container page-view hidden">
-      <div style="margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-        <h2>Firebase Hosting, Auth, Firestore &amp; Cloud API Setup</h2>
-        <button type="button" class="btn btn-outline btn-sm" id="backToStoreFromFirebase">&#8592; Back to Store</button>
-      </div>
-
-      <div class="info-banner">
-        <strong>How to Use This Tab:</strong> Paste your Firebase Web SDK config (from Firebase Console &rarr; Project Settings &rarr; Your Apps) and your Backend / Cloud Functions API URL. Firebase Web API keys are public client identifiers, while <strong>Razorpay Secret Keys</strong>, <strong>server-side price/stock checks</strong>, and <strong>Admin RBAC</strong> must stay on your backend/Cloud Functions.
-      </div>
-
-      <div class="checkout-layout">
-        <div class="card-panel">
-          <h3 style="margin-bottom: 14px;">1. Firebase &amp; API Configuration</h3>
-          <form id="firebaseConfigForm">
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="fbApiKey">Firebase API Key (<code>apiKey</code>) *</label>
-                <input type="text" id="fbApiKey" class="form-control" placeholder="AIzaSy..." />
-              </div>
-              <div class="form-group">
-                <label for="fbAuthDomain">Auth Domain (<code>authDomain</code>) *</label>
-                <input type="text" id="fbAuthDomain" class="form-control" placeholder="your-project.firebaseapp.com" />
-              </div>
-              <div class="form-group">
-                <label for="fbProjectId">Project ID (<code>projectId</code>) *</label>
-                <input type="text" id="fbProjectId" class="form-control" placeholder="your-project-id" />
-              </div>
-              <div class="form-group">
-                <label for="fbStorageBucket">Storage Bucket (<code>storageBucket</code>)</label>
-                <input type="text" id="fbStorageBucket" class="form-control" placeholder="your-project.appspot.com" />
-              </div>
-              <div class="form-group">
-                <label for="fbMessagingSenderId">Messaging Sender ID</label>
-                <input type="text" id="fbMessagingSenderId" class="form-control" placeholder="123456789012" />
-              </div>
-              <div class="form-group">
-                <label for="fbAppId">Firebase App ID (<code>appId</code>)</label>
-                <input type="text" id="fbAppId" class="form-control" placeholder="1:123456:web:abcdef" />
-              </div>
-              <div class="form-group full">
-                <label for="fbBackendApiUrl">Backend / Cloud Functions API Base URL</label>
-                <input type="url" id="fbBackendApiUrl" class="form-control" placeholder="https://asia-south1-your-project.cloudfunctions.net/api/v1" />
-              </div>
-              <div class="form-group full">
-                <label for="fbJsonPaste">Or Quick-Paste Firebase Config Object / JSON</label>
-                <textarea id="fbJsonPaste" class="form-control" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
-              </div>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
-              <button type="button" class="btn btn-outline btn-sm" id="parseFbJsonBtn">Parse JSON into Fields</button>
-              <button type="submit" class="btn btn-accent btn-sm">Save &amp; Connect Firebase</button>
-              <button type="button" class="btn btn-danger btn-sm" id="clearFbConfigBtn">Clear Saved Config</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card-panel">
-          <h3 style="margin-bottom: 12px;">2. Live Connection &amp; Hosting Status</h3>
-          <div style="margin-bottom: 12px;">
-            Status: <span class="firebase-status-pill" id="fbStatusBadge">Not Configured (Demo Mode)</span>
-          </div>
-          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 14px;">
-            When a valid <code>apiKey</code> and <code>projectId</code> are saved, ShopNest loads the official Firebase modular/compat SDK (<code>firebase-app-compat.js</code>, <code>firebase-auth-compat.js</code>, <code>firebase-firestore-compat.js</code>) dynamically so your login, registration, password reset, and Firestore sync can work directly with your Firebase project.
-          </p>
-          <div style="background: var(--bg-muted); padding: 14px; border-radius: var(--radius-md); font-size: 0.82rem; color: var(--text-secondary);">
-            <strong>Recommended Firestore Collections:</strong>
-            <ul style="padding-left: 18px; margin-top: 6px; display: grid; gap: 4px;">
-              <li><code>products</code> – catalog items, INR prices, stock</li>
-              <li><code>users/{uid}</code> – customer profile &amp; saved addresses</li>
-              <li><code>orders/{orderId}</code> – order history &amp; status</li>
-              <li><code>supportTickets/{id}</code> – contact &amp; grievance logs</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- ========================================================================
@@ -2144,7 +2048,7 @@
 
       <div class="footer-bottom">
         <div>&copy; <span id="footerYear"></span> ShopNest (<span class="placeholder-tag">[YOUR LEGAL ENTITY NAME]</span>). All rights reserved.</div>
-        <div>Payments: Razorpay Integration Ready (Pending Backend &amp; KYC Approval)</div>
+        <div>Firebase Project: <strong id="footerFbProject">shopenest-c7c02</strong> | Payments: Razorpay Integration Ready (Pending Backend &amp; KYC Approval)</div>
       </div>
     </div>
   </footer>
@@ -2158,6 +2062,24 @@
     /* ==========================================================================
        1. CONFIGURATION & SECURITY CONSTANTS
        ========================================================================== */
+    const FIREBASE_CONFIG = Object.freeze({
+      apiKey: "AIzaSyAe5hzZWWigvlFjQsYD1kQywmML8iXHIb0",
+      authDomain: "shopenest-c7c02.firebaseapp.com",
+      projectId: "shopenest-c7c02",
+      storageBucket: "shopenest-c7c02.firebasestorage.app",
+      messagingSenderId: "918802094907",
+      appId: "1:918802094907:web:5ae510892765c71769751e",
+      measurementId: "G-5ZZXD284ZX"
+    });
+
+    // Firebase Hosting / Cloud Functions / Backend API endpoints for project shopenest-c7c02
+    const FIREBASE_ENDPOINTS = Object.freeze({
+      hostingUrl: "https://shopenest-c7c02.web.app",
+      altHostingUrl: "https://shopenest-c7c02.firebaseapp.com",
+      functionsBaseUrl: "https://us-central1-shopenest-c7c02.cloudfunctions.net/api/v1",
+      customApiBaseUrl: "" // Optional: set if using a separate Node.js/Vercel/Cloud Run backend URL
+    });
+
     const APP_CONFIG = Object.freeze({
       storeName: "ShopNest",
       currencySymbol: "₹",
@@ -2165,7 +2087,9 @@
       standardDeliveryFee: 49,
       // Payment gateway remains strictly disabled until backend endpoints & Razorpay KYC approval exist
       razorpayEnabled: false,
-      apiBaseUrl: "/api/v1", // Replace with your deployed Node.js / Firebase Cloud Functions base URL
+      apiBaseUrl: FIREBASE_ENDPOINTS.customApiBaseUrl || FIREBASE_ENDPOINTS.functionsBaseUrl,
+      firebase: FIREBASE_CONFIG,
+      endpoints: FIREBASE_ENDPOINTS,
       storageKeys: {
         cart: "shopnest_cart_v1",
         orders: "shopnest_demo_orders_v1",
@@ -2717,7 +2641,7 @@
     /* ==========================================================================
        6. VIEW ROUTER (SPA NAVIGATION)
        ========================================================================== */
-    const VIEWS = ["viewStorefront", "viewCheckout", "viewAccount", "viewAdmin", "viewLegal", "viewFirebase"];
+    const VIEWS = ["viewStorefront", "viewCheckout", "viewAccount", "viewAdmin", "viewLegal"];
 
     function switchView(viewId) {
       VIEWS.forEach(id => {
@@ -3961,287 +3885,91 @@
       document.getElementById("footerOrdersLink").addEventListener("click", openAccountView);
     }
 
-    /* ==========================================================================
-       15. FIREBASE SDK LOADER, AUTH, FIRESTORE & CONFIG MANAGER
-       ========================================================================== */
-    const FIREBASE_STORAGE_KEY = "shopnest_firebase_config_v1";
-    const FIREBASE_SDK_VERSION = "10.13.1";
-
-    const fbRuntime = {
-      config: null,
-      apiBaseUrl: "",
-      app: null,
-      auth: null,
-      db: null,
-      initialized: false
-    };
-
-    function loadFirebaseConfigFromStorage() {
-      try {
-        const raw = localStorage.getItem(FIREBASE_STORAGE_KEY);
-        if (!raw) return;
-        const saved = JSON.parse(raw);
-        if (saved && saved.config && saved.config.apiKey && saved.config.projectId) {
-          fbRuntime.config = saved.config;
-          fbRuntime.apiBaseUrl = saved.apiBaseUrl || "";
-        }
-      } catch (err) {
-        console.warn("Firebase config load error:", err);
-      }
-    }
-
-    function saveFirebaseConfigToStorage(cfg, apiUrl) {
-      localStorage.setItem(FIREBASE_STORAGE_KEY, JSON.stringify({
-        config: cfg,
-        apiBaseUrl: apiUrl || ""
-      }));
-    }
-
-    function clearFirebaseConfigStorage() {
-      localStorage.removeItem(FIREBASE_STORAGE_KEY);
-      fbRuntime.config = null;
-      fbRuntime.apiBaseUrl = "";
-      fbRuntime.initialized = false;
-      updateFirebaseStatusUI();
-    }
-
-    function updateFirebaseStatusUI() {
-      const badge = document.getElementById("fbStatusBadge");
-      const navLabel = document.getElementById("navFirebaseLabel");
-      if (!badge) return;
-
-      if (fbRuntime.initialized && fbRuntime.config) {
-        badge.textContent = `Connected: ${fbRuntime.config.projectId}`;
-        badge.className = "firebase-status-pill connected";
-        if (navLabel) navLabel.textContent = "Firebase ✓";
-      } else if (fbRuntime.config && fbRuntime.config.projectId) {
-        badge.textContent = `Configured (${fbRuntime.config.projectId}) - Initializing...`;
-        badge.className = "firebase-status-pill";
-        if (navLabel) navLabel.textContent = "Firebase";
-      } else {
-        badge.textContent = "Not Configured (Demo Mode)";
-        badge.className = "firebase-status-pill";
-        if (navLabel) navLabel.textContent = "Firebase";
-      }
-    }
-
-    function loadScriptOnce(src) {
-      return new Promise((resolve, reject) => {
-        const existing = document.querySelector(`script[src="${src}"]`);
-        if (existing) {
-          if (existing.dataset.loaded === "true") return resolve();
-          existing.addEventListener("load", () => resolve());
-          existing.addEventListener("error", () => reject(new Error("Failed to load " + src)));
-          return;
-        }
-        const script = document.createElement("script");
-        script.src = src;
-        script.async = true;
-        script.onload = () => {
-          script.dataset.loaded = "true";
-          resolve();
-        };
-        script.onerror = () => reject(new Error("Failed to load " + src));
-        document.head.appendChild(script);
-      });
-    }
-
-    async function initFirebaseSDK(showSuccessToast = false) {
-      updateFirebaseStatusUI();
-      if (!fbRuntime.config || !fbRuntime.config.apiKey || !fbRuntime.config.projectId) {
-        return false;
-      }
-
-      try {
-        const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
-        await loadScriptOnce(`${base}/firebase-app-compat.js`);
-        await loadScriptOnce(`${base}/firebase-auth-compat.js`);
-        await loadScriptOnce(`${base}/firebase-firestore-compat.js`);
-
-        if (!window.firebase.apps.length) {
-          fbRuntime.app = window.firebase.initializeApp(fbRuntime.config);
-        } else {
-          fbRuntime.app = window.firebase.app();
-        }
-        fbRuntime.auth = window.firebase.auth();
-        fbRuntime.db = window.firebase.firestore();
-        fbRuntime.initialized = true;
-        updateFirebaseStatusUI();
-
-        // Listen to live Firebase Auth state if available
-        fbRuntime.auth.onAuthStateChanged(async (user) => {
-          if (user) {
-            state.session = {
-              name: user.displayName || (user.email ? user.email.split("@")[0] : "Customer"),
-              email: user.email || "",
-              mobile: state.session && state.session.mobile ? state.session.mobile : ""
-            };
-            saveSessionToStorage();
-            updateAccountHeaderLabel();
-            await syncFirestoreUserOrders(user.uid);
-          }
-        });
-
-        await syncFirestoreProducts();
-        if (showSuccessToast) {
-          showToast(`Firebase connected to project "${fbRuntime.config.projectId}".`);
-        }
-        return true;
-      } catch (err) {
-        console.error("Firebase initialization failed:", err);
-        showToast("Firebase SDK load error. Check your config keys and internet connection.");
-        updateFirebaseStatusUI();
-        return false;
-      }
-    }
-
-    async function syncFirestoreProducts() {
-      if (!fbRuntime.initialized || !fbRuntime.db) return;
-      try {
-        const snap = await fbRuntime.db.collection("products").get();
-        if (!snap.empty) {
-          const cloudProducts = [];
-          snap.forEach(doc => {
-            const d = doc.data();
-            if (d && d.name && typeof d.sellingPrice === "number") {
-              cloudProducts.push({
-                id: doc.id,
-                name: d.name,
-                category: d.category || "All Products",
-                description: d.description || "",
-                originalPrice: Number(d.originalPrice || d.sellingPrice),
-                sellingPrice: Number(d.sellingPrice),
-                rating: Number(d.rating || 4.5),
-                stock: Number(d.stock ?? 0),
-                image: d.image || ""
-              });
-            }
-          });
-          if (cloudProducts.length > 0) {
-            state.products = cloudProducts;
-            renderProducts();
-          }
-        }
-      } catch (err) {
-        console.warn("Firestore products sync skipped/denied:", err.message);
-      }
-    }
-
-    async function syncFirestoreUserOrders(uid) {
-      if (!fbRuntime.initialized || !fbRuntime.db || !uid) return;
-      try {
-        const snap = await fbRuntime.db.collection("orders").where("userId", "==", uid).get();
-        if (!snap.empty) {
-          const cloudOrders = [];
-          snap.forEach(doc => cloudOrders.push(doc.data()));
-          if (cloudOrders.length > 0) {
-            state.orders = cloudOrders;
-            saveOrdersToStorage();
-            renderCustomerOrders();
-          }
-        }
-      } catch (err) {
-        console.warn("Firestore orders sync skipped/denied:", err.message);
-      }
-    }
-
-    function populateFirebaseFormFields() {
-      const c = fbRuntime.config || {};
-      document.getElementById("fbApiKey").value = c.apiKey || "";
-      document.getElementById("fbAuthDomain").value = c.authDomain || "";
-      document.getElementById("fbProjectId").value = c.projectId || "";
-      document.getElementById("fbStorageBucket").value = c.storageBucket || "";
-      document.getElementById("fbMessagingSenderId").value = c.messagingSenderId || "";
-      document.getElementById("fbAppId").value = c.appId || "";
-      document.getElementById("fbBackendApiUrl").value = fbRuntime.apiBaseUrl || "";
-    }
-
-    function openFirebaseView() {
-      populateFirebaseFormFields();
-      updateFirebaseStatusUI();
-      switchView("viewFirebase");
-    }
-
-    function bindFirebaseEvents() {
-      document.getElementById("navFirebaseBtn").addEventListener("click", openFirebaseView);
-      document.getElementById("backToStoreFromFirebase").addEventListener("click", () => switchView("viewStorefront"));
-
-      document.getElementById("parseFbJsonBtn").addEventListener("click", () => {
-        const raw = document.getElementById("fbJsonPaste").value.trim();
-        if (!raw) {
-          showToast("Paste your Firebase config object or JSON first.");
-          return;
-        }
-        try {
-          // Support both valid JSON and JS object literal like { apiKey: "..." }
-          const normalized = raw
-            .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
-            .replace(/'/g, '"')
-            .replace(/,\s*}/g, "}");
-          const obj = JSON.parse(normalized);
-          if (obj.apiKey) document.getElementById("fbApiKey").value = obj.apiKey;
-          if (obj.authDomain) document.getElementById("fbAuthDomain").value = obj.authDomain;
-          if (obj.projectId) document.getElementById("fbProjectId").value = obj.projectId;
-          if (obj.storageBucket) document.getElementById("fbStorageBucket").value = obj.storageBucket;
-          if (obj.messagingSenderId) document.getElementById("fbMessagingSenderId").value = obj.messagingSenderId;
-          if (obj.appId) document.getElementById("fbAppId").value = obj.appId;
-          showToast("Firebase config fields populated.");
-        } catch (err) {
-          showToast("Could not parse config text. Check quotes and braces.");
-        }
-      });
-
-      document.getElementById("firebaseConfigForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const apiKey = document.getElementById("fbApiKey").value.trim();
-        const authDomain = document.getElementById("fbAuthDomain").value.trim();
-        const projectId = document.getElementById("fbProjectId").value.trim();
-        const storageBucket = document.getElementById("fbStorageBucket").value.trim();
-        const messagingSenderId = document.getElementById("fbMessagingSenderId").value.trim();
-        const appId = document.getElementById("fbAppId").value.trim();
-        const apiUrl = document.getElementById("fbBackendApiUrl").value.trim();
-
-        if (!apiKey || !projectId) {
-          showToast("Firebase API Key and Project ID are required.");
-          return;
-        }
-
-        const cfg = {
-          apiKey,
-          authDomain: authDomain || `${projectId}.firebaseapp.com`,
-          projectId,
-          storageBucket: storageBucket || `${projectId}.appspot.com`,
-          messagingSenderId,
-          appId
-        };
-
-        fbRuntime.config = cfg;
-        fbRuntime.apiBaseUrl = apiUrl;
-        saveFirebaseConfigToStorage(cfg, apiUrl);
-        await initFirebaseSDK(true);
-      });
-
-      document.getElementById("clearFbConfigBtn").addEventListener("click", () => {
-        clearFirebaseConfigStorage();
-        document.getElementById("firebaseConfigForm").reset();
-        showToast("Saved Firebase configuration cleared.");
-      });
-    }
-
     function initApp() {
       document.getElementById("footerYear").textContent = new Date().getFullYear();
+      const fbProjEl = document.getElementById("footerFbProject");
+      if (fbProjEl) fbProjEl.textContent = APP_CONFIG.firebase.projectId;
       loadStateFromStorage();
-      loadFirebaseConfigFromStorage();
       renderCategories();
       renderProducts();
       updateCartUI();
       updateAccountHeaderLabel();
       bindEvents();
-      bindFirebaseEvents();
-      initFirebaseSDK(false);
+      window.ShopNestApp = {
+        config: APP_CONFIG,
+        state,
+        actions: {
+          switchView,
+          renderCategories,
+          renderProducts,
+          updateCartUI,
+          openAccountView,
+          openAdminView,
+          openLegalView,
+          showToast
+        }
+      };
     }
 
     document.addEventListener("DOMContentLoaded", initApp);
+
+    /* ========================================================================
+       FIREBASE CONFIG & HOSTING INTEGRATION (HIDDEN IN JS AT END)
+       ======================================================================== */
+    (function initShopNestFirebaseHosting() {
+      const firebaseConfig = {
+        apiKey: "AIzaSyAe5hzZWWigvlFjQsYD1kQywmML8iXHIb0",
+        authDomain: "shopenest-c7c02.firebaseapp.com",
+        projectId: "shopenest-c7c02",
+        storageBucket: "shopenest-c7c02.firebasestorage.app",
+        messagingSenderId: "918802094907",
+        appId: "1:918802094907:web:5ae510892765c71769751e",
+        measurementId: "G-5ZZXD284ZX"
+      };
+
+      const firebaseHostingConfig = {
+        hostingUrl: "https://shopenest-c7c02.web.app",
+        altHostingUrl: "https://shopenest-c7c02.firebaseapp.com",
+        apiBaseUrl: "https://shopnestbackend-kc2x.onrender.com/api/v1"
+      };
+
+      function loadFirebaseSdk(src) {
+        return new Promise((resolve, reject) => {
+          if (document.querySelector(`script[src="${src}"]`)) {
+            resolve();
+            return;
+          }
+          const script = document.createElement("script");
+          script.src = src;
+          script.async = true;
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error("Failed to load " + src));
+          document.head.appendChild(script);
+        });
+      }
+
+      window.addEventListener("load", async () => {
+        try {
+          await loadFirebaseSdk("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
+          await loadFirebaseSdk("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js");
+          await loadFirebaseSdk("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js");
+
+          if (window.firebase && !window.firebase.apps.length) {
+            window.firebase.initializeApp(firebaseConfig);
+          }
+
+          window.ShopNestFirebase = {
+            config: firebaseConfig,
+            hosting: firebaseHostingConfig,
+            app: window.firebase ? window.firebase.app() : null,
+            auth: window.firebase && window.firebase.auth ? window.firebase.auth() : null,
+            db: window.firebase && window.firebase.firestore ? window.firebase.firestore() : null
+          };
+        } catch (err) {
+          console.warn("Firebase SDK init notice:", err.message);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
