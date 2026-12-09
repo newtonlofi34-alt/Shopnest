@@ -1,0 +1,4247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="ShopNest – Complete Indian Online Shopping Store. Shop Fashion, Electronics, Groceries, Home & Kitchen, Beauty, Footwear & more with secure checkout." />
+  <title>ShopNest | Complete Online Shopping Store</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      --primary: #0f172a;         /* Deep Slate Navy */
+      --primary-light: #1e293b;
+      --accent: #f97316;          /* Vibrant Indian Saffron/Amber */
+      --accent-hover: #ea580c;
+      --accent-soft: #fff7ed;
+      --secondary: #0d9488;       /* Teal for trust/verified badges */
+      --secondary-soft: #f0fdfa;
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --info: #2563eb;
+      --info-bg: #dbeafe;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* Firebase Status Indicator & Config Box */
+    .firebase-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .firebase-status-pill.connected {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       3. TOP ANNOUNCEMENT BAR & NAVBAR
+       ========================================================================== */
+    .top-announcement {
+      background: var(--primary);
+      color: #f8fafc;
+      font-size: 0.8rem;
+      padding: 7px 16px;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    .top-announcement span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.45rem;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #fff;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    /* Search Bar */
+    .nav-search {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      background: var(--bg-muted);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-full);
+      padding: 4px 6px 4px 16px;
+      transition: var(--transition);
+    }
+
+    .nav-search:focus-within {
+      background: var(--bg-surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
+    }
+
+    .nav-search input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.92rem;
+      min-width: 0;
+    }
+
+    .nav-search button {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-search button:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Nav Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      transition: var(--transition);
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    .nav-btn.primary-pill {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .nav-btn.primary-pill:hover {
+      background: var(--primary-light);
+    }
+
+    .cart-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Search Bar Row */
+    .mobile-search-bar {
+      display: none;
+      padding: 0 16px 12px;
+      background: var(--bg-surface);
+    }
+
+    /* Category Strip */
+    .category-strip {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .category-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-strip-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+    }
+
+    .cat-pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-muted);
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .cat-pill:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       4. HERO BANNER & TRUST HIGHLIGHTS
+       ========================================================================== */
+    .hero-section {
+      padding: 22px 0 10px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(125deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: #fdba74;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.6px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: var(--transition);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-muted);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.82rem;
+    }
+
+    .hero-promo-cards {
+      display: grid;
+      gap: 12px;
+      z-index: 1;
+    }
+
+    .promo-mini-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .promo-mini-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(249, 115, 22, 0.22);
+      color: #fdba74;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .promo-mini-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .promo-mini-card p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0 8px;
+    }
+
+    .trust-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .trust-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .trust-item h5 {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .trust-item p {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. CATALOG CONTROLS & PRODUCT GRID
+       ========================================================================== */
+    .catalog-section {
+      padding: 24px 0 48px;
+    }
+
+    .catalog-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      background: var(--bg-surface);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .catalog-title-wrap h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .catalog-title-wrap p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .catalog-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .select-control {
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.86rem;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .select-control:focus {
+      border-color: var(--accent);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #f1f5f9;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+    }
+
+    .stock-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .stock-in {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .stock-low {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .stock-out {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .product-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-title:hover {
+      color: var(--accent);
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    .rating-pill {
+      background: var(--success);
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: auto;
+      margin-bottom: 12px;
+    }
+
+    .selling-price {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .original-price {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-cart {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid #fed7aa;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.8rem;
+      transition: var(--transition);
+    }
+
+    .btn-cart:hover:not(:disabled) {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-buy {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.8rem;
+      transition: var(--transition);
+    }
+
+    .btn-buy:hover:not(:disabled) {
+      background: var(--primary-light);
+    }
+
+    .btn-cart:disabled, .btn-buy:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       6. MODALS & SLIDE-OVER CART DRAWER
+       ========================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(2px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeOverlay 0.2s ease;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      padding: 24px;
+    }
+
+    .modal-box.sm {
+      max-width: 480px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Product Detail Modal */
+    .pd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .pd-img {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-muted);
+      aspect-ratio: 1 / 1;
+    }
+
+    .pd-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pd-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.86rem;
+    }
+
+    .pd-meta-table td {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pd-meta-table td:first-child {
+      color: var(--text-muted);
+      width: 38%;
+      font-weight: 600;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .related-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .related-card:hover {
+      border-color: var(--accent);
+    }
+
+    .related-card img {
+      height: 85px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    /* Cart Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 1050;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(15, 23, 42, 0.15);
+      animation: slideLeft 0.25s ease;
+    }
+
+    @keyframes slideLeft {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item img {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      background: var(--bg-muted);
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .qty-controls button {
+      width: 28px;
+      height: 26px;
+      background: var(--bg-muted);
+      font-weight: 700;
+    }
+
+    .qty-controls span {
+      padding: 0 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .drawer-footer {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-muted);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 7px;
+      color: var(--text-secondary);
+    }
+
+    .summary-row.total {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 9px;
+      margin-top: 9px;
+    }
+
+    /* ==========================================================================
+       7. VIEWS (CHECKOUT, ACCOUNT, ADMIN, LEGAL POLICIES)
+       ========================================================================== */
+    .page-view {
+      padding: 28px 0 56px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .card-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.92rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+    }
+
+    .field-error {
+      font-size: 0.76rem;
+      color: var(--danger);
+      min-height: 16px;
+    }
+
+    .security-notice {
+      background: var(--warning-bg);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      margin: 14px 0;
+    }
+
+    .info-banner {
+      background: var(--info-bg);
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+
+    /* Account & Admin Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-muted);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.data-table th, table.data-table td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.data-table th {
+      background: var(--bg-muted);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .status-Pending { background: var(--warning-bg); color: var(--warning); }
+    .status-Confirmed { background: var(--info-bg); color: var(--info); }
+    .status-Processing { background: #e0e7ff; color: #4338ca; }
+    .status-Shipped { background: #f3e8ff; color: #7e22ce; }
+    .status-Delivered { background: var(--success-bg); color: var(--success); }
+    .status-Cancelled, .status-Refunded { background: var(--danger-bg); color: var(--danger); }
+
+    /* Legal Pages */
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .legal-nav {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .legal-nav button {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legal-nav button.active, .legal-nav button:hover {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .legal-content h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .legal-content h3 {
+      font-size: 1.06rem;
+      margin: 18px 0 6px;
+      color: var(--text-main);
+    }
+
+    .legal-content p, .legal-content li {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .legal-content ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .placeholder-tag {
+      background: #fef9c3;
+      border: 1px dashed #ca8a04;
+      color: #854d0e;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.85em;
+    }
+
+    /* ==========================================================================
+       8. TOAST NOTIFICATIONS & FOOTER
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-left: 4px solid var(--accent);
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      padding: 48px 0 24px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .footer-links button, .footer-links a {
+      color: #cbd5e1;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .footer-links button:hover, .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* ==========================================================================
+       9. MOBILE & TABLET RESPONSIVENESS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .hero-banner {
+        grid-template-columns: 1fr;
+        padding: 28px 24px;
+      }
+      .trust-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+      .legal-layout {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-search.desktop-only {
+        display: none;
+      }
+      .mobile-search-bar {
+        display: block;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .pd-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-btn span.hide-mobile {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .trust-strip {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .related-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP ANNOUNCEMENT BAR
+       ======================================================================== -->
+  <div class="top-announcement">
+    Free Delivery across India on orders above <span>&#8377;499</span> | GST Invoice Available | Secure Backend-Verified Checkout
+  </div>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION HEADER
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" id="brandHomeBtn">
+        <div class="brand-icon">&#128722;</div>
+        <div>Shop<span>Nest</span></div>
+      </a>
+
+      <!-- Desktop Search -->
+      <form class="nav-search desktop-only" id="desktopSearchForm" role="search">
+        <input type="search" id="desktopSearchInput" placeholder="Search for smartphones, fashion, groceries, footwear..." aria-label="Search products" />
+        <button type="submit">Search</button>
+      </form>
+
+      <!-- Action Buttons -->
+      <nav class="nav-actions" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn" id="navHomeBtn">&#127968; <span class="hide-mobile">Store</span></button>
+        <button type="button" class="nav-btn" id="navAccountBtn">&#128100; <span class="hide-mobile" id="navAccountLabel">Account</span></button>
+        <button type="button" class="nav-btn" id="navAdminBtn">&#9881;&#65039; <span class="hide-mobile">Admin UI</span></button>
+        <button type="button" class="nav-btn" id="navFirebaseBtn">&#128293; <span class="hide-mobile" id="navFirebaseLabel">Firebase</span></button>
+        <button type="button" class="nav-btn primary-pill" id="navCartBtn" aria-label="Open Shopping Cart">
+          &#128722; <span class="hide-mobile">Cart</span>
+          <span class="cart-badge" id="headerCartCount">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="mobile-search-bar">
+      <form class="nav-search" id="mobileSearchForm" role="search">
+        <input type="search" id="mobileSearchInput" placeholder="Search products on ShopNest..." aria-label="Search products on mobile" />
+        <button type="submit">Go</button>
+      </form>
+    </div>
+
+    <!-- Category Navigation Strip -->
+    <div class="category-strip">
+      <div class="container category-strip-inner" id="categoryStrip"></div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN APPLICATION CONTAINER (SPA VIEWS)
+       ======================================================================== -->
+  <main id="appMain">
+
+    <!-- ==================== VIEW 1: STOREFRONT HOME ==================== -->
+    <section id="viewStorefront">
+      <div class="container hero-section">
+        <div class="hero-banner">
+          <div>
+            <div class="hero-tag">&#9889; Great Indian Savings Fest</div>
+            <h1 class="hero-title">Smart Shopping for Every <span>Indian Home</span></h1>
+            <p class="hero-subtitle">
+              Discover curated Fashion, Electronics, Daily Groceries, Kitchen Essentials, and Fitness Gear with transparent pricing and dedicated customer support.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#catalogAnchor" class="btn btn-accent">Explore All Products &#8594;</a>
+              <button type="button" class="btn btn-outline-light" id="heroPoliciesBtn">Customer Policies &amp; Support</button>
+            </div>
+          </div>
+
+          <div class="hero-promo-cards">
+            <div class="promo-mini-card">
+              <div class="promo-mini-icon">&#128274;</div>
+              <div>
+                <h4>Backend-Verified Security</h4>
+                <p>Server-side price, stock &amp; signature verification architecture.</p>
+              </div>
+            </div>
+            <div class="promo-mini-card">
+              <div class="promo-mini-icon">&#128666;</div>
+              <div>
+                <h4>Pan-India Delivery</h4>
+                <p>Free shipping on orders &#8377;499+ &amp; flat &#8377;49 below &#8377;499.</p>
+              </div>
+            </div>
+            <div class="promo-mini-card">
+              <div class="promo-mini-icon">&#128260;</div>
+              <div>
+                <h4>7-Day Easy Replacement</h4>
+                <p>Transparent return, refund &amp; grievance redressal desk.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust Highlights -->
+        <div class="trust-strip">
+          <div class="trust-item">
+            <div class="trust-icon">&#10004;</div>
+            <div>
+              <h5>100% Genuine Products</h5>
+              <p>Sourced from verified sellers</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">&#128179;</div>
+            <div>
+              <h5>Razorpay Ready</h5>
+              <p>UPI, Cards &amp; NetBanking ready</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">&#128230;</div>
+            <div>
+              <h5>Order Tracking</h5>
+              <p>Real-time status updates</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">&#128222;</div>
+            <div>
+              <h5>Dedicated Grievance Desk</h5>
+              <p>Compliant with Indian E-Commerce Rules</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Catalog Section -->
+      <div class="container catalog-section" id="catalogAnchor">
+        <div class="catalog-header">
+          <div class="catalog-title-wrap">
+            <h2 id="catalogHeading">All Products</h2>
+            <p id="catalogSubheading">Showing 20 curated items across 9 categories</p>
+          </div>
+          <div class="catalog-filters">
+            <select id="availabilityFilter" class="select-control" aria-label="Filter by availability">
+              <option value="all">Availability: All</option>
+              <option value="in_stock">In Stock Only</option>
+            </select>
+            <select id="sortSelect" class="select-control" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="discount_desc">Highest Discount</option>
+              <option value="rating_desc">Top Rated</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CHECKOUT & RAZORPAY PREP ==================== -->
+    <section id="viewCheckout" class="container page-view hidden">
+      <div style="margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <h2>Secure Checkout</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="backToStoreFromCheckout">&#8592; Continue Shopping</button>
+      </div>
+
+      <div class="checkout-layout">
+        <!-- Customer Shipping Form -->
+        <div class="card-panel">
+          <h3 style="margin-bottom: 14px;">1. Delivery &amp; Customer Information</h3>
+          <form id="checkoutForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="chkFullName">Full Name *</label>
+                <input type="text" id="chkFullName" class="form-control" placeholder="e.g., Aarav Sharma" required />
+                <span class="field-error" id="errFullName"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="chkMobile">Indian Mobile Number (10 Digits) *</label>
+                <input type="tel" id="chkMobile" class="form-control" placeholder="e.g., 9876543210" maxlength="10" required />
+                <span class="field-error" id="errMobile"></span>
+              </div>
+
+              <div class="form-group full">
+                <label for="chkEmail">Email Address (for Order Receipt &amp; Tracking) *</label>
+                <input type="email" id="chkEmail" class="form-control" placeholder="e.g., aarav.sharma@example.com" required />
+                <span class="field-error" id="errEmail"></span>
+              </div>
+
+              <div class="form-group full">
+                <label for="chkAddress">Complete Delivery Address (House/Flat No., Street, Landmark) *</label>
+                <textarea id="chkAddress" class="form-control" rows="2" placeholder="Flat 402, Shanti Residency, MG Road" required></textarea>
+                <span class="field-error" id="errAddress"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="chkCity">City / District *</label>
+                <input type="text" id="chkCity" class="form-control" placeholder="e.g., Ahmedabad" required />
+                <span class="field-error" id="errCity"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="chkState">State / Union Territory *</label>
+                <select id="chkState" class="form-control" required>
+                  <option value="">-- Select State --</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="Assam">Assam</option>
+                  <option value="Bihar">Bihar</option>
+                  <option value="Chhattisgarh">Chhattisgarh</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Goa">Goa</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Haryana">Haryana</option>
+                  <option value="Himachal Pradesh">Himachal Pradesh</option>
+                  <option value="Jharkhand">Jharkhand</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Kerala">Kerala</option>
+                  <option value="Madhya Pradesh">Madhya Pradesh</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Odisha">Odisha</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Uttarakhand">Uttarakhand</option>
+                  <option value="West Bengal">West Bengal</option>
+                </select>
+                <span class="field-error" id="errState"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="chkPin">PIN Code (6 Digits) *</label>
+                <input type="text" id="chkPin" class="form-control" placeholder="e.g., 380001" maxlength="6" required />
+                <span class="field-error" id="errPin"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="chkPaymentMethod">Payment Mode *</label>
+                <select id="chkPaymentMethod" class="form-control">
+                  <option value="RAZORPAY_ONLINE">Online Payment (Razorpay - Disabled Until Backend/KYC)</option>
+                  <option value="PENDING_VERIFICATION_ORDER">Place Order (Pending Payment / Demo Sandbox Flow)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Payment Gateway Compliance & Security Notice -->
+            <div class="security-notice">
+              <strong>Razorpay Payment Gateway Notice:</strong> Live online payments are currently <strong>disabled</strong> pending valid backend server credentials, Razorpay merchant KYC approval for ShopNest's business model, and server-side HMAC-SHA256 signature verification. No Razorpay Secret Key is present in frontend code, and orders are never marked as "Paid" from browser callbacks alone.
+            </div>
+
+            <button type="submit" class="btn btn-accent" id="placeOrderBtn" style="width: 100%; padding: 14px;">
+              Validate &amp; Create Order Request
+            </button>
+          </form>
+        </div>
+
+        <!-- Checkout Order Summary -->
+        <div class="card-panel">
+          <h3 style="margin-bottom: 14px;">2. Order Summary</h3>
+          <div id="checkoutItemsList" style="margin-bottom: 16px;"></div>
+
+          <div class="summary-row">
+            <span>Total MRP</span>
+            <span id="chkMrpTotal">&#8377;0</span>
+          </div>
+          <div class="summary-row" style="color: var(--success);">
+            <span>Product Discount</span>
+            <span id="chkDiscountTotal">-&#8377;0</span>
+          </div>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="chkSubtotal">&#8377;0</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Charges</span>
+            <span id="chkDelivery">&#8377;0</span>
+          </div>
+          <div class="summary-row total">
+            <span>Final Payable Amount</span>
+            <span id="chkFinalTotal">&#8377;0</span>
+          </div>
+          <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 10px;">
+            * Final payable amount is re-verified server-side against database product prices and live inventory before payment capture.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: CUSTOMER ACCOUNT ==================== -->
+    <section id="viewAccount" class="container page-view hidden">
+      <div style="margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <h2>Customer Account Portal</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="backToStoreFromAccount">&#8592; Back to Store</button>
+      </div>
+
+      <div class="info-banner">
+        <strong>Authentication Security Notice:</strong> In production, authentication must be powered by <strong>Firebase Authentication</strong> or a secure backend with HTTP-only cookies/JWT. Passwords are <strong>never</strong> stored in <code>localStorage</code>. Below is the complete frontend account flow ready for backend/Firebase SDK binding.
+      </div>
+
+      <!-- Auth Forms (When Signed Out) -->
+      <div id="authSection" class="checkout-layout">
+        <div class="card-panel">
+          <div class="tab-bar">
+            <button type="button" class="tab-btn active" data-auth-tab="login">Customer Login</button>
+            <button type="button" class="tab-btn" data-auth-tab="register">New Registration</button>
+            <button type="button" class="tab-btn" data-auth-tab="forgot">Forgot Password</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="loginEmail">Email Address *</label>
+              <input type="email" id="loginEmail" class="form-control" placeholder="customer@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password *</label>
+              <input type="password" id="loginPassword" class="form-control" placeholder="Minimum 8 characters" minlength="8" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In to ShopNest</button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="hidden">
+            <div class="form-group">
+              <label for="regName">Full Name *</label>
+              <input type="text" id="regName" class="form-control" placeholder="Priya Patel" required />
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email Address *</label>
+              <input type="email" id="regEmail" class="form-control" placeholder="priya@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="regMobile">Mobile Number *</label>
+              <input type="tel" id="regMobile" class="form-control" placeholder="9876543210" maxlength="10" required />
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Create Password (Min 8 chars, 1 number) *</label>
+              <input type="password" id="regPassword" class="form-control" minlength="8" required />
+            </div>
+            <button type="submit" class="btn btn-accent" style="width: 100%;">Create Account</button>
+          </form>
+
+          <!-- Forgot Password Form -->
+          <form id="forgotForm" class="hidden">
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px;">
+              Enter your registered email address. Our backend/Firebase Auth service will send a secure password reset link.
+            </p>
+            <div class="form-group">
+              <label for="forgotEmail">Registered Email *</label>
+              <input type="email" id="forgotEmail" class="form-control" placeholder="customer@example.com" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Password Reset Link</button>
+          </form>
+        </div>
+
+        <div class="card-panel">
+          <h3 style="margin-bottom: 10px;">Why Create a ShopNest Account?</h3>
+          <ul style="padding-left: 18px; color: var(--text-secondary); font-size: 0.9rem; display: grid; gap: 8px;">
+            <li>Track real-time order statuses (Pending, Confirmed, Processing, Shipped, Delivered).</li>
+            <li>Save multiple Indian delivery addresses for faster checkout.</li>
+            <li>Download GST-compliant tax invoices and raise support/grievance tickets.</li>
+            <li>Protected by server-side session verification and encrypted password hashing.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Signed-In Customer Dashboard -->
+      <div id="profileDashboard" class="card-panel hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+          <div>
+            <h3 id="profileWelcome">Welcome, Customer</h3>
+            <p id="profileEmailDisplay" style="font-size: 0.85rem; color: var(--text-muted);"></p>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" id="logoutBtn">Logout</button>
+        </div>
+
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-prof-tab="orders">My Orders</button>
+          <button type="button" class="tab-btn" data-prof-tab="profile">Profile Details</button>
+          <button type="button" class="tab-btn" data-prof-tab="addresses">Saved Addresses</button>
+          <button type="button" class="tab-btn" data-prof-tab="security">Change Password</button>
+        </div>
+
+        <!-- My Orders Tab -->
+        <div id="profTabOrders">
+          <div id="customerOrdersContainer"></div>
+        </div>
+
+        <!-- Profile Details Tab -->
+        <div id="profTabProfile" class="hidden">
+          <form id="updateProfileForm" style="max-width: 480px;">
+            <div class="form-group">
+              <label for="profNameInput">Full Name</label>
+              <input type="text" id="profNameInput" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="profMobileInput">Mobile Number</label>
+              <input type="tel" id="profMobileInput" class="form-control" maxlength="10" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+          </form>
+        </div>
+
+        <!-- Saved Addresses Tab -->
+        <div id="profTabAddresses" class="hidden">
+          <form id="addAddressForm" class="form-grid" style="max-width: 680px; margin-bottom: 20px;">
+            <div class="form-group">
+              <label for="addrLabel">Address Label (Home / Office)</label>
+              <input type="text" id="addrLabel" class="form-control" placeholder="Home" required />
+            </div>
+            <div class="form-group">
+              <label for="addrPin">PIN Code</label>
+              <input type="text" id="addrPin" class="form-control" maxlength="6" placeholder="380001" required />
+            </div>
+            <div class="form-group full">
+              <label for="addrLine">Full Address, City &amp; State</label>
+              <input type="text" id="addrLine" class="form-control" placeholder="12 Green Park, Satellite, Ahmedabad, Gujarat" required />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-accent btn-sm" style="width: fit-content;">+ Add Saved Address</button>
+            </div>
+          </form>
+          <div id="savedAddressesList"></div>
+        </div>
+
+        <!-- Change Password Tab -->
+        <div id="profTabSecurity" class="hidden">
+          <form id="changePasswordForm" style="max-width: 460px;">
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
+              Requires active Firebase Auth / Backend session token re-authentication.
+            </p>
+            <div class="form-group">
+              <label for="currPass">Current Password</label>
+              <input type="password" id="currPass" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="newPass">New Password (Min 8 characters)</label>
+              <input type="password" id="newPass" class="form-control" minlength="8" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Request Password Update</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ADMIN DASHBOARD UI PREP ==================== -->
+    <section id="viewAdmin" class="container page-view hidden">
+      <div style="margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <h2>Admin Dashboard (Frontend Management Interface)</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="backToStoreFromAdmin">&#8592; Back to Store</button>
+      </div>
+
+      <div class="security-notice">
+        <strong>CRITICAL SECURITY ARCHITECTURE WARNING:</strong> This view is a <strong>frontend UI preparation</strong> only. There are <strong>no hardcoded admin passwords</strong> in this file. In production, access to Admin routes and APIs MUST be enforced by backend role-based access control (RBAC / Firebase Custom Claims <code>role === 'admin'</code>) and server-side middleware. Any catalog edits made here update browser session state for UI preview only until connected to your secure backend API.
+      </div>
+
+      <div class="card-panel">
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-admin-tab="products">Products &amp; Stock</button>
+          <button type="button" class="tab-btn" data-admin-tab="orders">Orders &amp; Statuses</button>
+          <button type="button" class="tab-btn" data-admin-tab="categories">Categories &amp; Discounts</button>
+          <button type="button" class="tab-btn" data-admin-tab="customers">Customer Directory</button>
+        </div>
+
+        <!-- Admin Products Tab -->
+        <div id="adminTabProducts">
+          <h3 style="margin-bottom: 12px;" id="adminProductFormTitle">Add / Edit Product</h3>
+          <form id="adminProductForm" class="form-grid" style="margin-bottom: 24px; background: var(--bg-muted); padding: 16px; border-radius: var(--radius-md);">
+            <input type="hidden" id="admProdEditId" />
+            <div class="form-group">
+              <label for="admProdName">Product Name *</label>
+              <input type="text" id="admProdName" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="admProdCat">Category *</label>
+              <select id="admProdCat" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="admProdOrigPrice">Original Price (MRP &#8377;) *</label>
+              <input type="number" id="admProdOrigPrice" class="form-control" min="1" required />
+            </div>
+            <div class="form-group">
+              <label for="admProdSellPrice">Selling Price (&#8377;) *</label>
+              <input type="number" id="admProdSellPrice" class="form-control" min="1" required />
+            </div>
+            <div class="form-group">
+              <label for="admProdStock">Stock Units *</label>
+              <input type="number" id="admProdStock" class="form-control" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="admProdImg">Image URL *</label>
+              <input type="url" id="admProdImg" class="form-control" placeholder="https://images.unsplash.com/..." required />
+            </div>
+            <div class="form-group full">
+              <label for="admProdDesc">Product Description *</label>
+              <input type="text" id="admProdDesc" class="form-control" required />
+            </div>
+            <div class="form-group full" style="flex-direction: row; gap: 10px;">
+              <button type="submit" class="btn btn-accent btn-sm">Save Product</button>
+              <button type="button" class="btn btn-outline btn-sm" id="admCancelEditBtn">Clear Form</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>MRP / Selling</th>
+                  <th>Discount</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Orders Tab -->
+        <div id="adminTabOrders" class="hidden">
+          <h3 style="margin-bottom: 12px;">Order Management</h3>
+          <div id="adminOrdersContainer"></div>
+        </div>
+
+        <!-- Admin Categories & Discounts Tab -->
+        <div id="adminTabCategories" class="hidden">
+          <h3 style="margin-bottom: 12px;">Active Store Categories &amp; Bulk Discount Controls</h3>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
+            <input type="text" id="newCategoryInput" class="form-control" placeholder="New Category Name" style="max-width: 260px;" />
+            <button type="button" class="btn btn-primary btn-sm" id="addCategoryBtn">+ Add Category</button>
+          </div>
+          <div id="adminCategoriesList" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+        </div>
+
+        <!-- Admin Customers Tab -->
+        <div id="adminTabCustomers" class="hidden">
+          <h3 style="margin-bottom: 12px;">Customer Records (Backend API Connected View)</h3>
+          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 12px;">
+            Customer PII (names, emails, addresses, order history) is fetched exclusively via authenticated admin endpoints (<code>GET /api/admin/customers</code>) over HTTPS.
+          </p>
+          <div id="adminCustomersList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: 8 LEGAL & BUSINESS POLICY PAGES ==================== -->
+    <section id="viewLegal" class="container page-view hidden">
+      <div style="margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <h2>Business Information &amp; Legal Policies</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="backToStoreFromLegal">&#8592; Back to Store</button>
+      </div>
+
+      <div class="legal-layout">
+        <aside class="legal-nav" aria-label="Legal and Business Sections">
+          <button type="button" class="active" data-legal="about">1. About Us</button>
+          <button type="button" data-legal="contact">2. Contact Us</button>
+          <button type="button" data-legal="privacy">3. Privacy Policy</button>
+          <button type="button" data-legal="terms">4. Terms &amp; Conditions</button>
+          <button type="button" data-legal="refund">5. Refund &amp; Cancellation Policy</button>
+          <button type="button" data-legal="shipping">6. Shipping &amp; Delivery Policy</button>
+          <button type="button" data-legal="grievance">7. Grievance Redressal</button>
+          <button type="button" data-legal="authenticity">8. Product Authenticity &amp; Support</button>
+        </aside>
+
+        <article class="card-panel legal-content" id="legalContentPanel"></article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: FIREBASE SETUP & CONFIG ==================== -->
+    <section id="viewFirebase" class="container page-view hidden">
+      <div style="margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <h2>Firebase Hosting, Auth, Firestore &amp; Cloud API Setup</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="backToStoreFromFirebase">&#8592; Back to Store</button>
+      </div>
+
+      <div class="info-banner">
+        <strong>How to Use This Tab:</strong> Paste your Firebase Web SDK config (from Firebase Console &rarr; Project Settings &rarr; Your Apps) and your Backend / Cloud Functions API URL. Firebase Web API keys are public client identifiers, while <strong>Razorpay Secret Keys</strong>, <strong>server-side price/stock checks</strong>, and <strong>Admin RBAC</strong> must stay on your backend/Cloud Functions.
+      </div>
+
+      <div class="checkout-layout">
+        <div class="card-panel">
+          <h3 style="margin-bottom: 14px;">1. Firebase &amp; API Configuration</h3>
+          <form id="firebaseConfigForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fbApiKey">Firebase API Key (<code>apiKey</code>) *</label>
+                <input type="text" id="fbApiKey" class="form-control" placeholder="AIzaSy..." />
+              </div>
+              <div class="form-group">
+                <label for="fbAuthDomain">Auth Domain (<code>authDomain</code>) *</label>
+                <input type="text" id="fbAuthDomain" class="form-control" placeholder="your-project.firebaseapp.com" />
+              </div>
+              <div class="form-group">
+                <label for="fbProjectId">Project ID (<code>projectId</code>) *</label>
+                <input type="text" id="fbProjectId" class="form-control" placeholder="your-project-id" />
+              </div>
+              <div class="form-group">
+                <label for="fbStorageBucket">Storage Bucket (<code>storageBucket</code>)</label>
+                <input type="text" id="fbStorageBucket" class="form-control" placeholder="your-project.appspot.com" />
+              </div>
+              <div class="form-group">
+                <label for="fbMessagingSenderId">Messaging Sender ID</label>
+                <input type="text" id="fbMessagingSenderId" class="form-control" placeholder="123456789012" />
+              </div>
+              <div class="form-group">
+                <label for="fbAppId">Firebase App ID (<code>appId</code>)</label>
+                <input type="text" id="fbAppId" class="form-control" placeholder="1:123456:web:abcdef" />
+              </div>
+              <div class="form-group full">
+                <label for="fbBackendApiUrl">Backend / Cloud Functions API Base URL</label>
+                <input type="url" id="fbBackendApiUrl" class="form-control" placeholder="https://asia-south1-your-project.cloudfunctions.net/api/v1" />
+              </div>
+              <div class="form-group full">
+                <label for="fbJsonPaste">Or Quick-Paste Firebase Config Object / JSON</label>
+                <textarea id="fbJsonPaste" class="form-control" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
+              <button type="button" class="btn btn-outline btn-sm" id="parseFbJsonBtn">Parse JSON into Fields</button>
+              <button type="submit" class="btn btn-accent btn-sm">Save &amp; Connect Firebase</button>
+              <button type="button" class="btn btn-danger btn-sm" id="clearFbConfigBtn">Clear Saved Config</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-panel">
+          <h3 style="margin-bottom: 12px;">2. Live Connection &amp; Hosting Status</h3>
+          <div style="margin-bottom: 12px;">
+            Status: <span class="firebase-status-pill" id="fbStatusBadge">Not Configured (Demo Mode)</span>
+          </div>
+          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 14px;">
+            When a valid <code>apiKey</code> and <code>projectId</code> are saved, ShopNest loads the official Firebase modular/compat SDK (<code>firebase-app-compat.js</code>, <code>firebase-auth-compat.js</code>, <code>firebase-firestore-compat.js</code>) dynamically so your login, registration, password reset, and Firestore sync can work directly with your Firebase project.
+          </p>
+          <div style="background: var(--bg-muted); padding: 14px; border-radius: var(--radius-md); font-size: 0.82rem; color: var(--text-secondary);">
+            <strong>Recommended Firestore Collections:</strong>
+            <ul style="padding-left: 18px; margin-top: 6px; display: grid; gap: 4px;">
+              <li><code>products</code> – catalog items, INR prices, stock</li>
+              <li><code>users/{uid}</code> – customer profile &amp; saved addresses</li>
+              <li><code>orders/{orderId}</code> – order history &amp; status</li>
+              <li><code>supportTickets/{id}</code> – contact &amp; grievance logs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       PRODUCT DETAILS MODAL (WITH RELATED PRODUCTS)
+       ======================================================================== -->
+  <div id="productModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pdModalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close product modal">&#10005;</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       ORDER CONFIRMATION MODAL
+       ======================================================================== -->
+  <div id="orderConfirmModal" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box sm">
+      <button type="button" class="modal-close" id="closeOrderConfirmModal" aria-label="Close modal">&#10005;</button>
+      <div id="orderConfirmBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SLIDE-OVER SHOPPING CART DRAWER
+       ======================================================================== -->
+  <div id="cartDrawerOverlay" class="drawer-overlay hidden" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h3>Shopping Cart (<span id="drawerCartCount">0</span>)</h3>
+        <button type="button" class="modal-close" style="position: static;" id="closeCartDrawer" aria-label="Close Cart">&#10005;</button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-footer">
+        <div class="summary-row">
+          <span>Total MRP</span>
+          <span id="cartMrpTotal">&#8377;0</span>
+        </div>
+        <div class="summary-row" style="color: var(--success);">
+          <span>Discount Savings</span>
+          <span id="cartDiscountTotal">-&#8377;0</span>
+        </div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">&#8377;0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Charges <small>(Free above &#8377;499)</small></span>
+          <span id="cartDelivery">&#8377;0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Final Total</span>
+          <span id="cartFinalTotal">&#8377;0</span>
+        </div>
+        <button type="button" class="btn btn-accent" id="proceedCheckoutBtn" style="width: 100%; margin-top: 12px;">
+          Proceed to Checkout &#8594;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION CONTAINER
+       ======================================================================== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       PROFESSIONAL FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="color: #fff; margin-bottom: 12px;">
+            <div class="brand-icon">&#128722;</div>
+            <div>Shop<span>Nest</span></div>
+          </div>
+          <p style="font-size: 0.85rem; line-height: 1.6; margin-bottom: 12px;">
+            Operated by <span class="placeholder-tag">[YOUR LEGAL ENTITY NAME]</span>. Serving customers across India with quality products, transparent pricing, and dedicated consumer grievance support.
+          </p>
+          <p style="font-size: 0.8rem; color: #94a3b8;">
+            Registered Office: <span class="placeholder-tag">[YOUR BUSINESS ADDRESS, CITY, STATE, PIN]</span>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop Categories</h4>
+          <ul class="footer-links" id="footerCategoryLinks"></ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Policies</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-open-legal="about">About Us</button></li>
+            <li><button type="button" data-open-legal="contact">Contact Us</button></li>
+            <li><button type="button" data-open-legal="privacy">Privacy Policy</button></li>
+            <li><button type="button" data-open-legal="terms">Terms &amp; Conditions</button></li>
+            <li><button type="button" data-open-legal="refund">Refund &amp; Cancellation Policy</button></li>
+            <li><button type="button" data-open-legal="shipping">Shipping &amp; Delivery Policy</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Compliance &amp; Helpdesk</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-open-legal="grievance">Grievance Redressal Officer</button></li>
+            <li><button type="button" data-open-legal="authenticity">Product Authenticity &amp; Warranty</button></li>
+            <li><button type="button" id="footerOrdersLink">Track My Orders</button></li>
+          </ul>
+          <p style="font-size: 0.82rem; margin-top: 12px;">
+            Support Email: <span class="placeholder-tag">[support@yourdomain.com]</span><br />
+            Helpline: <span class="placeholder-tag">[+91-XXXXXXXXXX]</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="footerYear"></span> ShopNest (<span class="placeholder-tag">[YOUR LEGAL ENTITY NAME]</span>). All rights reserved.</div>
+        <div>Payments: Razorpay Integration Ready (Pending Backend &amp; KYC Approval)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       APPLICATION JAVASCRIPT (SECURE, MODULAR, XSS-SAFE)
+       ======================================================================== -->
+  <script>
+    "use strict";
+
+    /* ==========================================================================
+       1. CONFIGURATION & SECURITY CONSTANTS
+       ========================================================================== */
+    const APP_CONFIG = Object.freeze({
+      storeName: "ShopNest",
+      currencySymbol: "₹",
+      freeShippingThreshold: 499,
+      standardDeliveryFee: 49,
+      // Payment gateway remains strictly disabled until backend endpoints & Razorpay KYC approval exist
+      razorpayEnabled: false,
+      apiBaseUrl: "/api/v1", // Replace with your deployed Node.js / Firebase Cloud Functions base URL
+      storageKeys: {
+        cart: "shopnest_cart_v1",
+        orders: "shopnest_demo_orders_v1",
+        session: "shopnest_demo_session_v1",
+        addresses: "shopnest_demo_addresses_v1"
+      }
+    });
+
+    /* ==========================================================================
+       2. INITIAL CATEGORIES & PRODUCT CATALOG (20 ITEMS ACROSS ALL 9 CATEGORIES)
+       ========================================================================== */
+    const INITIAL_CATEGORIES = [
+      "All Products",
+      "Fashion & Clothing",
+      "Mobile & Electronics",
+      "Grocery & Food",
+      "Home & Kitchen",
+      "Beauty & Personal Care",
+      "Shoes & Footwear",
+      "Accessories",
+      "Sports & Fitness",
+      "Toys & Gifts"
+    ];
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: "SN-1001",
+        name: "Men's Premium Pure Cotton Casual Oxford Shirt",
+        category: "Fashion & Clothing",
+        description: "Breathable 100% combed cotton tailored-fit shirt ideal for office and everyday wear in Indian weather.",
+        originalPrice: 1799,
+        sellingPrice: 899,
+        rating: 4.5,
+        stock: 28,
+        image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1002",
+        name: "Women's Handloom Block-Print Kurta Set with Dupatta",
+        category: "Fashion & Clothing",
+        description: "Soft rayon-cotton ethnic straight kurta paired with matching palazzo pants and printed dupatta.",
+        originalPrice: 2499,
+        sellingPrice: 1249,
+        rating: 4.7,
+        stock: 19,
+        image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1003",
+        name: "AeroBuds Pro ANC Wireless Earbuds (40H Playtime)",
+        category: "Mobile & Electronics",
+        description: "Active Noise Cancellation, quad-mic ENC for clear calls, Bluetooth 5.3, and fast Type-C charging.",
+        originalPrice: 3999,
+        sellingPrice: 1699,
+        rating: 4.4,
+        stock: 35,
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1004",
+        name: "PulseFit AMOLED Smart Watch with Bluetooth Calling",
+        category: "Mobile & Electronics",
+        description: "1.85-inch Always-On AMOLED display, SpO2 & heart-rate monitoring, 100+ sports modes, IP68 water resistant.",
+        originalPrice: 4999,
+        sellingPrice: 2299,
+        rating: 4.6,
+        stock: 14,
+        image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1005",
+        name: "VoltCore 20000mAh 22.5W Fast Charging Power Bank",
+        category: "Mobile & Electronics",
+        description: "Dual USB-A + Type-C PD output with multi-layer surge protection and BIS-certified lithium polymer cells.",
+        originalPrice: 2499,
+        sellingPrice: 1399,
+        rating: 4.5,
+        stock: 22,
+        image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1006",
+        name: "Royal Kashmiri Saffron & California Almonds Combo (500g)",
+        category: "Grocery & Food",
+        description: "Vacuum-sealed Grade-A whole California almonds paired with pure Mongra saffron strands.",
+        originalPrice: 950,
+        sellingPrice: 649,
+        rating: 4.8,
+        stock: 42,
+        image: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1007",
+        name: "Cold-Pressed Virgin Groundnut Cooking Oil (1 Litre)",
+        category: "Grocery & Food",
+        description: "Wood-pressed unrefined peanut oil rich in natural antioxidants, zero trans fats, ideal for Indian cooking.",
+        originalPrice: 360,
+        sellingPrice: 285,
+        rating: 4.6,
+        stock: 50,
+        image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1008",
+        name: "Tri-Ply Stainless Steel Kadhai with Tempered Glass Lid (2.5L)",
+        category: "Home & Kitchen",
+        description: "Induction & gas compatible food-grade 304 stainless steel base for even heat distribution.",
+        originalPrice: 2699,
+        sellingPrice: 1499,
+        rating: 4.7,
+        stock: 16,
+        image: "https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1009",
+        name: "Electric Cordless Stainless Steel Kettle (1.8 Litre, 1500W)",
+        category: "Home & Kitchen",
+        description: "Auto shut-off boil-dry protection, concealed heating element, and 360-degree swivel base.",
+        originalPrice: 1495,
+        sellingPrice: 799,
+        rating: 4.3,
+        stock: 31,
+        image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1010",
+        name: "Vitamin C 10% + Hyaluronic Acid Daily Glow Face Serum (30ml)",
+        category: "Beauty & Personal Care",
+        description: "Dermatologically tested lightweight serum for dark spot reduction and deep hydration. Sulphate & paraben free.",
+        originalPrice: 699,
+        sellingPrice: 449,
+        rating: 4.5,
+        stock: 40,
+        image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1011",
+        name: "Herbal Onion & Bhringraj Hair Fall Control Shampoo (300ml)",
+        category: "Beauty & Personal Care",
+        description: "Enriched with red onion seed oil extract and keratin to strengthen roots and reduce breakage.",
+        originalPrice: 499,
+        sellingPrice: 329,
+        rating: 4.4,
+        stock: 27,
+        image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1012",
+        name: "StrideMax Ultra-Light Mesh Running Shoes for Men",
+        category: "Shoes & Footwear",
+        description: "Breathable knit upper with high-rebound EVA cushioning sole designed for daily running and walking.",
+        originalPrice: 2999,
+        sellingPrice: 1399,
+        rating: 4.5,
+        stock: 18,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1013",
+        name: "Women's Cushioned Everyday Comfort Sneakers",
+        category: "Shoes & Footwear",
+        description: "Memory foam insole with anti-slip TPR outsole for all-day comfort and casual styling.",
+        originalPrice: 2299,
+        sellingPrice: 1149,
+        rating: 4.6,
+        stock: 4,
+        image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1014",
+        name: "RFID-Protected Genuine Top-Grain Leather Bi-Fold Wallet",
+        category: "Accessories",
+        description: "Handcrafted leather wallet with 6 card slots, 2 currency compartments, and RFID theft blocking lining.",
+        originalPrice: 1299,
+        sellingPrice: 599,
+        rating: 4.7,
+        stock: 36,
+        image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1015",
+        name: "UV400 Polarized Classic Wayfarer Sunglasses",
+        category: "Accessories",
+        description: "Scratch-resistant polarized lenses reducing glare for driving and outdoor travel.",
+        originalPrice: 1599,
+        sellingPrice: 699,
+        rating: 4.4,
+        stock: 25,
+        image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1016",
+        name: "Anti-Skid 6mm TPE Yoga & Exercise Mat with Carry Strap",
+        category: "Sports & Fitness",
+        description: "Eco-friendly sweat-resistant dual-layer cushioning mat for yoga, pilates, and home workouts.",
+        originalPrice: 1299,
+        sellingPrice: 649,
+        rating: 4.6,
+        stock: 21,
+        image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1017",
+        name: "Adjustable PVC Hex Dumbbell Pair (5 Kg x 2 = 10 Kg)",
+        category: "Sports & Fitness",
+        description: "Ergonomic non-slip grip dumbbells suitable for home strength training and toning.",
+        originalPrice: 1499,
+        sellingPrice: 849,
+        rating: 4.5,
+        stock: 0,
+        image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1018",
+        name: "STEM Magnetic Building Tiles Set (64 Pieces) for Kids",
+        category: "Toys & Gifts",
+        description: "Non-toxic ABS plastic geometric magnetic blocks encouraging creativity and spatial learning for ages 3+.",
+        originalPrice: 1999,
+        sellingPrice: 1099,
+        rating: 4.8,
+        stock: 15,
+        image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1019",
+        name: "Warm LED Moon Lamp with Wooden Stand & Touch Control",
+        category: "Toys & Gifts",
+        description: "3D-printed rechargeable 15cm moon night lamp with 3 color temperatures—ideal for gifting.",
+        originalPrice: 1199,
+        sellingPrice: 549,
+        rating: 4.6,
+        stock: 29,
+        image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "SN-1020",
+        name: "Water-Resistant 15.6-Inch Laptop Backpack with USB Port",
+        category: "Accessories",
+        description: "Padded laptop sleeve, anti-theft back pocket, and ergonomic breathable shoulder straps.",
+        originalPrice: 2199,
+        sellingPrice: 999,
+        rating: 4.6,
+        stock: 24,
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    /* ==========================================================================
+       3. EIGHT LEGAL & BUSINESS POLICY CONTENT DEFINITIONS
+       ========================================================================== */
+    const LEGAL_SECTIONS = {
+      about: {
+        title: "1. About Us",
+        html: `
+          <h2>About ShopNest</h2>
+          <p>Welcome to <strong>ShopNest</strong>, an Indian online retail storefront operated by <span class="placeholder-tag">[YOUR LEGAL ENTITY NAME]</span>. We aim to make everyday shopping simple, reliable, and transparent for households across India.</p>
+          <h3>Business Information</h3>
+          <ul>
+            <li><strong>Store Brand Name:</strong> ShopNest</li>
+            <li><strong>Legal Business Entity:</strong> <span class="placeholder-tag">[YOUR LEGAL ENTITY NAME (e.g., Proprietorship / LLP / Pvt Ltd)]</span></li>
+            <li><strong>Registered Office Address:</strong> <span class="placeholder-tag">[YOUR COMPLETE REGISTERED ADDRESS, CITY, STATE, PIN CODE]</span></li>
+            <li><strong>GSTIN (if applicable):</strong> <span class="placeholder-tag">[YOUR 15-DIGIT GSTIN OR NOT APPLICABLE]</span></li>
+          </ul>
+          <h3>Products &amp; Services</h3>
+          <p>ShopNest offers curated consumer goods across Fashion &amp; Clothing, Mobile &amp; Electronics, Grocery &amp; Food, Home &amp; Kitchen, Beauty &amp; Personal Care, Shoes &amp; Footwear, Accessories, Sports &amp; Fitness, and Toys &amp; Gifts. Every order is processed with clear pricing, shipping updates, and dedicated customer support.</p>
+        `
+      },
+      contact: {
+        title: "2. Contact Us",
+        html: `
+          <h2>Contact Us</h2>
+          <p>Have a question about an order, product specification, delivery, or return? Reach out to our customer support team using the official contact channels below:</p>
+          <ul>
+            <li><strong>Customer Support Email:</strong> <span class="placeholder-tag">[support@yourdomain.com]</span></li>
+            <li><strong>Customer Support Phone:</strong> <span class="placeholder-tag">[+91-XXXXXXXXXX]</span> (Monday to Saturday, 10:00 AM – 6:00 PM IST)</li>
+            <li><strong>Registered Business Address:</strong> <span class="placeholder-tag">[YOUR COMPLETE OFFICE / WAREHOUSE ADDRESS, PIN CODE]</span></li>
+          </ul>
+          <h3>Customer Support Inquiry Form</h3>
+          <form id="legalContactForm" style="max-width: 520px; margin-top: 12px;">
+            <div class="form-group">
+              <label for="cntName">Your Name *</label>
+              <input type="text" id="cntName" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="cntEmail">Your Email *</label>
+              <input type="email" id="cntEmail" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="cntOrder">Order ID (Optional)</label>
+              <input type="text" id="cntOrder" class="form-control" placeholder="e.g., ORD-2026-XXXX" />
+            </div>
+            <div class="form-group">
+              <label for="cntMsg">Message *</label>
+              <textarea id="cntMsg" class="form-control" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Submit Support Request</button>
+          </form>
+        `
+      },
+      privacy: {
+        title: "3. Privacy Policy",
+        html: `
+          <h2>Privacy Policy</h2>
+          <p><strong>Effective Date:</strong> <span class="placeholder-tag">[DD/MM/YYYY]</span></p>
+          <p>ShopNest (<span class="placeholder-tag">[YOUR LEGAL ENTITY NAME]</span>) respects your privacy and complies with applicable Indian data protection laws, including the Information Technology Act, 2000 and the Digital Personal Data Protection (DPDP) Act, 2023.</p>
+          <h3>1. Customer Data Collection</h3>
+          <p>When you browse, register, or place an order, we collect necessary personal details such as your Full Name, Mobile Number, Email Address, Delivery Address, PIN Code, and order transaction metadata. We do <strong>not</strong> store raw debit/credit card numbers or UPI PINs on our servers.</p>
+          <h3>2. Personal Information Usage</h3>
+          <ul>
+            <li>Processing, packing, shipping, and delivering your orders.</li>
+            <li>Sending order confirmations, invoices, and delivery status alerts.</li>
+            <li>Resolving customer support queries, returns, and grievance tickets.</li>
+            <li>Preventing fraud, unauthorized transactions, and duplicate orders.</li>
+          </ul>
+          <h3>3. Data Protection &amp; Storage</h3>
+          <p>Account credentials are authenticated using secure industry-standard hashing/token mechanisms. Sensitive customer records are transmitted over encrypted HTTPS connections and restricted to authorized personnel.</p>
+          <h3>4. Third-Party Services</h3>
+          <p>We share strictly required information with trusted service partners solely to fulfill your order—such as courier/logistics providers (for delivery) and RBI-authorized payment gateways like Razorpay (when enabled for payment processing).</p>
+          <h3>5. Customer Privacy Rights</h3>
+          <p>You may request access to, correction of, or deletion of your personal profile data (subject to statutory tax/accounting retention obligations) by writing to <span class="placeholder-tag">[support@yourdomain.com]</span>.</p>
+        `
+      },
+      terms: {
+        title: "4. Terms & Conditions",
+        html: `
+          <h2>Terms &amp; Conditions</h2>
+          <p>By accessing or placing an order on ShopNest, operated by <span class="placeholder-tag">[YOUR LEGAL ENTITY NAME]</span>, you agree to the following terms governed by the laws of India:</p>
+          <h3>1. Website Usage</h3>
+          <p>You agree to use this website lawfully and not attempt to interfere with pricing logic, security controls, inventory APIs, or payment verification workflows.</p>
+          <h3>2. Product Purchases &amp; Pricing</h3>
+          <p>All prices are listed in Indian Rupees (INR &#8377;). While we strive for accuracy, if a typographical or system pricing error occurs, ShopNest reserves the right to cancel the affected order prior to dispatch and issue a full refund if paid.</p>
+          <h3>3. Payment Conditions</h3>
+          <p>Online payments (once enabled after Razorpay approval) are processed through secure payment gateways. Orders are confirmed only after server-side payment signature and amount verification succeed.</p>
+          <h3>4. Customer Responsibilities</h3>
+          <p>Customers must provide accurate delivery addresses, reachable Indian mobile numbers, and valid PIN codes. Re-delivery charges may apply if delivery fails due to incorrect customer details.</p>
+          <h3>5. Order Conditions &amp; Jurisdiction</h3>
+          <p>Order acceptance is subject to stock availability and serviceable PIN codes. Any disputes shall be subject to the exclusive jurisdiction of the courts at <span class="placeholder-tag">[YOUR CITY, STATE, INDIA]</span>.</p>
+        `
+      },
+      refund: {
+        title: "5. Refund & Cancellation Policy",
+        html: `
+          <h2>Refund &amp; Cancellation Policy</h2>
+          <h3>1. Order Cancellation Conditions</h3>
+          <ul>
+            <li><strong>Before Shipment:</strong> You may cancel your order anytime before it is marked as <em>Shipped</em> from your Account &rarr; My Orders page or by contacting support.</li>
+            <li><strong>After Shipment:</strong> Once dispatched, orders cannot be cancelled mid-transit; however, you may request a return after delivery if eligible.</li>
+            <li>Perishable items under <em>Grocery &amp; Food</em> and opened hygiene/personal care items are non-returnable unless delivered damaged, expired, or incorrect.</li>
+          </ul>
+          <h3>2. Refund Eligibility &amp; Damaged Product Complaints</h3>
+          <p>If you receive a damaged, defective, or wrong item, please notify us within <strong>48 hours of delivery</strong> at <span class="placeholder-tag">[support@yourdomain.com]</span> with your Order ID and clear photos/unboxing video of the package and product.</p>
+          <h3>3. Refund Processing Timeline</h3>
+          <p>Once a cancellation is confirmed or a returned item passes quality inspection at our warehouse, refunds are initiated within <strong>2–3 business days</strong> to your original payment method (UPI, Card, or Bank Account). Depending on your bank, funds reflect within <strong>5–7 business days</strong>.</p>
+        `
+      },
+      shipping: {
+        title: "6. Shipping & Delivery Policy",
+        html: `
+          <h2>Shipping &amp; Delivery Policy</h2>
+          <h3>1. Delivery Coverage</h3>
+          <p>We deliver across serviceable PIN codes in India through reputed third-party courier partners.</p>
+          <h3>2. Shipping Charges</h3>
+          <ul>
+            <li><strong>Orders &#8377;499 and above:</strong> FREE Standard Delivery.</li>
+            <li><strong>Orders below &#8377;499:</strong> Flat &#8377;49 shipping charge.</li>
+          </ul>
+          <h3>3. Dispatch &amp; Delivery Estimates</h3>
+          <p>Orders are typically processed and dispatched within <strong>1–2 business days</strong>. Estimated delivery timelines after dispatch:</p>
+          <ul>
+            <li><strong>Metro &amp; Tier-1 Cities:</strong> 2–4 business days.</li>
+            <li><strong>Tier-2, Tier-3 &amp; Rest of India:</strong> 4–7 business days.</li>
+          </ul>
+          <h3>4. Tracking &amp; Delayed Delivery Conditions</h3>
+          <p>Once shipped, tracking details are updated in your <em>My Orders</em> dashboard and sent via email/SMS. Unforeseen weather events, regional restrictions, or courier hub delays may occasionally extend transit times; our support team will assist you in tracking any delayed parcel.</p>
+        `
+      },
+      grievance: {
+        title: "7. Grievance Redressal",
+        html: `
+          <h2>Grievance Redressal Mechanism</h2>
+          <p>In accordance with the <strong>Consumer Protection (E-Commerce) Rules, 2020</strong> and Information Technology Rules, ShopNest has appointed a dedicated Grievance Officer to address consumer complaints promptly.</p>
+          <h3>Grievance Officer Details</h3>
+          <ul>
+            <li><strong>Name of Grievance Officer:</strong> <span class="placeholder-tag">[GRIEVANCE OFFICER FULL NAME]</span></li>
+            <li><strong>Designation:</strong> Grievance Redressal Officer, <span class="placeholder-tag">[YOUR LEGAL ENTITY NAME]</span></li>
+            <li><strong>Email Address:</strong> <span class="placeholder-tag">[grievance@yourdomain.com]</span></li>
+            <li><strong>Phone Number:</strong> <span class="placeholder-tag">[+91-XXXXXXXXXX]</span></li>
+            <li><strong>Office Address:</strong> <span class="placeholder-tag">[YOUR REGISTERED OFFICE ADDRESS, CITY, STATE, PIN CODE]</span></li>
+            <li><strong>Working Hours:</strong> Monday to Friday, 10:00 AM – 5:00 PM IST</li>
+          </ul>
+          <h3>Complaint Resolution Procedure</h3>
+          <ol style="padding-left: 20px; color: var(--text-secondary); font-size: 0.92rem;">
+            <li>Submit your complaint with your Order ID and issue description to <span class="placeholder-tag">[grievance@yourdomain.com]</span>.</li>
+            <li>You will receive a unique Grievance Ticket Number within <strong>48 hours</strong> of receipt.</li>
+            <li>Our Grievance Officer will investigate and resolve the complaint within <strong>30 days</strong> from the date of receipt in compliance with applicable law.</li>
+          </ol>
+        `
+      },
+      authenticity: {
+        title: "8. Product Authenticity & Customer Support",
+        html: `
+          <h2>Product Authenticity &amp; Customer Support</h2>
+          <h3>1. Genuine Products &amp; Quality Assurance</h3>
+          <p>ShopNest sources merchandise directly from authorized distributors, verified manufacturers, and vetted sellers. Every product undergoes basic quality and packaging checks prior to dispatch.</p>
+          <h3>2. Warranty Information</h3>
+          <p>For eligible electronic and appliance items under <em>Mobile &amp; Electronics</em> or <em>Home &amp; Kitchen</em>, manufacturer or seller warranty terms apply as specified on the product invoice. Please retain your ShopNest invoice to claim warranty support.</p>
+          <h3>3. Customer Assistance</h3>
+          <p>For pre-purchase questions, bulk orders, or post-purchase assistance, contact <span class="placeholder-tag">[support@yourdomain.com]</span> or call <span class="placeholder-tag">[+91-XXXXXXXXXX]</span>.</p>
+        `
+      }
+    };
+
+    /* ==========================================================================
+       4. APPLICATION STATE (WITH SAFE LOCALSTORAGE HANDLING)
+       ========================================================================== */
+    const state = {
+      categories: [...INITIAL_CATEGORIES],
+      products: [...INITIAL_PRODUCTS],
+      selectedCategory: "All Products",
+      searchQuery: "",
+      availabilityFilter: "all",
+      sortBy: "featured",
+      cart: [],
+      orders: [],
+      session: null, // Stores non-sensitive display info only: { name, email, mobile }
+      savedAddresses: [],
+      activeLegalKey: "about",
+      isSubmittingOrder: false,
+      lastSubmittedFingerprint: null
+    };
+
+    function loadStateFromStorage() {
+      try {
+        const rawCart = localStorage.getItem(APP_CONFIG.storageKeys.cart);
+        if (rawCart) {
+          const parsed = JSON.parse(rawCart);
+          if (Array.isArray(parsed)) {
+            state.cart = parsed.filter(item => item && typeof item.productId === "string" && Number.isInteger(item.qty) && item.qty > 0);
+          }
+        }
+        const rawOrders = localStorage.getItem(APP_CONFIG.storageKeys.orders);
+        if (rawOrders) {
+          const parsedOrders = JSON.parse(rawOrders);
+          if (Array.isArray(parsedOrders)) state.orders = parsedOrders;
+        }
+        const rawSession = localStorage.getItem(APP_CONFIG.storageKeys.session);
+        if (rawSession) {
+          const parsedSession = JSON.parse(rawSession);
+          // Ensure no password field is ever stored or loaded
+          if (parsedSession && parsedSession.email) {
+            state.session = {
+              name: String(parsedSession.name || "Customer"),
+              email: String(parsedSession.email),
+              mobile: String(parsedSession.mobile || "")
+            };
+          }
+        }
+        const rawAddr = localStorage.getItem(APP_CONFIG.storageKeys.addresses);
+        if (rawAddr) {
+          const parsedAddr = JSON.parse(rawAddr);
+          if (Array.isArray(parsedAddr)) state.savedAddresses = parsedAddr;
+        }
+      } catch (err) {
+        console.warn("Storage read warning:", err);
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(APP_CONFIG.storageKeys.cart, JSON.stringify(state.cart));
+      } catch (err) {
+        console.warn("Cart storage warning:", err);
+      }
+    }
+
+    function saveOrdersToStorage() {
+      try {
+        localStorage.setItem(APP_CONFIG.storageKeys.orders, JSON.stringify(state.orders));
+      } catch (err) {
+        console.warn("Orders storage warning:", err);
+      }
+    }
+
+    function saveSessionToStorage() {
+      try {
+        if (state.session) {
+          // Strictly persist only non-sensitive profile metadata (never passwords/secrets)
+          localStorage.setItem(APP_CONFIG.storageKeys.session, JSON.stringify({
+            name: state.session.name,
+            email: state.session.email,
+            mobile: state.session.mobile
+          }));
+        } else {
+          localStorage.removeItem(APP_CONFIG.storageKeys.session);
+        }
+      } catch (err) {
+        console.warn("Session storage warning:", err);
+      }
+    }
+
+    function saveAddressesToStorage() {
+      try {
+        localStorage.setItem(APP_CONFIG.storageKeys.addresses, JSON.stringify(state.savedAddresses));
+      } catch (err) {
+        console.warn("Address storage warning:", err);
+      }
+    }
+
+    /* ==========================================================================
+       5. SECURITY & FORMATTING HELPERS (XSS PREVENTION & VALIDATION)
+       ========================================================================== */
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatINR(amount) {
+      return APP_CONFIG.currencySymbol + Number(amount || 0).toLocaleString("en-IN");
+    }
+
+    function calcDiscountPercent(orig, sell) {
+      if (!orig || orig <= sell) return 0;
+      return Math.round(((orig - sell) / orig) * 100);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      const span = document.createElement("span");
+      span.textContent = message; // Safe textContent prevents XSS
+      const closeBtn = document.createElement("button");
+      closeBtn.textContent = "✕";
+      closeBtn.style.color = "#cbd5e1";
+      closeBtn.onclick = () => toast.remove();
+      toast.appendChild(span);
+      toast.appendChild(closeBtn);
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 3400);
+    }
+
+    /* ==========================================================================
+       6. VIEW ROUTER (SPA NAVIGATION)
+       ========================================================================== */
+    const VIEWS = ["viewStorefront", "viewCheckout", "viewAccount", "viewAdmin", "viewLegal", "viewFirebase"];
+
+    function switchView(viewId) {
+      VIEWS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ==========================================================================
+       7. RENDERING: CATEGORIES & PRODUCT CATALOG
+       ========================================================================== */
+    function renderCategories() {
+      const strip = document.getElementById("categoryStrip");
+      const footerLinks = document.getElementById("footerCategoryLinks");
+      const adminCatSelect = document.getElementById("admProdCat");
+      const adminCatList = document.getElementById("adminCategoriesList");
+
+      strip.innerHTML = "";
+      footerLinks.innerHTML = "";
+      adminCatSelect.innerHTML = "";
+      adminCatList.innerHTML = "";
+
+      state.categories.forEach(cat => {
+        // Top Category Pill
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill" + (state.selectedCategory === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          state.selectedCategory = cat;
+          switchView("viewStorefront");
+          renderCategories();
+          renderProducts();
+        });
+        strip.appendChild(btn);
+
+        // Footer Links (skip All Products)
+        if (cat !== "All Products") {
+          const li = document.createElement("li");
+          const fBtn = document.createElement("button");
+          fBtn.type = "button";
+          fBtn.textContent = cat;
+          fBtn.addEventListener("click", () => {
+            state.selectedCategory = cat;
+            switchView("viewStorefront");
+            renderCategories();
+            renderProducts();
+          });
+          li.appendChild(fBtn);
+          footerLinks.appendChild(li);
+
+          // Admin Product Form Dropdown
+          const opt = document.createElement("option");
+          opt.value = cat;
+          opt.textContent = cat;
+          adminCatSelect.appendChild(opt);
+
+          // Admin Categories Chip
+          const chip = document.createElement("span");
+          chip.className = "cat-pill";
+          chip.textContent = cat;
+          adminCatList.appendChild(chip);
+        }
+      });
+    }
+
+    function getFilteredProducts() {
+      let list = [...state.products];
+
+      // Category filter
+      if (state.selectedCategory !== "All Products") {
+        list = list.filter(p => p.category === state.selectedCategory);
+      }
+
+      // Search query filter
+      const q = state.searchQuery.trim().toLowerCase();
+      if (q) {
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.id.toLowerCase().includes(q)
+        );
+      }
+
+      // Availability filter
+      if (state.availabilityFilter === "in_stock") {
+        list = list.filter(p => p.stock > 0);
+      }
+
+      // Sorting
+      switch (state.sortBy) {
+        case "price_asc":
+          list.sort((a, b) => a.sellingPrice - b.sellingPrice);
+          break;
+        case "price_desc":
+          list.sort((a, b) => b.sellingPrice - a.sellingPrice);
+          break;
+        case "discount_desc":
+          list.sort((a, b) => calcDiscountPercent(b.originalPrice, b.sellingPrice) - calcDiscountPercent(a.originalPrice, a.sellingPrice));
+          break;
+        case "rating_desc":
+          list.sort((a, b) => b.rating - a.rating);
+          break;
+        default:
+          break;
+      }
+
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const heading = document.getElementById("catalogHeading");
+      const subheading = document.getElementById("catalogSubheading");
+      const filtered = getFilteredProducts();
+
+      heading.textContent = state.searchQuery
+        ? `Search Results for "${state.searchQuery}"`
+        : state.selectedCategory;
+      subheading.textContent = `Showing ${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 48px 16px; background: var(--bg-surface); border-radius: var(--radius-md); border: 1px solid var(--border);">
+            <h3 style="margin-bottom: 8px;">No matching products found</h3>
+            <p style="color: var(--text-muted); margin-bottom: 16px;">Try clearing your search filter or exploring another category.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="emptyResetBtn">Show All Products</button>
+          </div>
+        `;
+        const emptyBtn = document.getElementById("emptyResetBtn");
+        if (emptyBtn) emptyBtn.addEventListener("click", resetFilters);
+        return;
+      }
+
+      filtered.forEach(product => {
+        const discount = calcDiscountPercent(product.originalPrice, product.sellingPrice);
+        const inStock = product.stock > 0;
+        const lowStock = product.stock > 0 && product.stock <= 5;
+
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-img-wrap" data-view-id="${escapeHTML(product.id)}">
+            <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" />
+            ${discount > 0 ? `<span class="discount-badge">${discount}% OFF</span>` : ""}
+            <span class="stock-badge ${!inStock ? "stock-out" : lowStock ? "stock-low" : "stock-in"}">
+              ${!inStock ? "Out of Stock" : lowStock ? `Only ${product.stock} left` : `In Stock (${product.stock})`}
+            </span>
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${escapeHTML(product.category)}</div>
+            <h3 class="product-title" data-view-id="${escapeHTML(product.id)}">${escapeHTML(product.name)}</h3>
+            <div class="product-rating">
+              <span class="rating-pill">&#9733; ${product.rating.toFixed(1)}</span>
+              <span style="color: var(--text-muted); font-size: 0.76rem;">ID: ${escapeHTML(product.id)}</span>
+            </div>
+            <div class="product-price-row">
+              <span class="selling-price">${formatINR(product.sellingPrice)}</span>
+              ${product.originalPrice > product.sellingPrice ? `<span class="original-price">${formatINR(product.originalPrice)}</span>` : ""}
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn-cart" data-add-id="${escapeHTML(product.id)}" ${!inStock ? "disabled" : ""}>
+                + Add to Cart
+              </button>
+              <button type="button" class="btn-buy" data-buy-id="${escapeHTML(product.id)}" ${!inStock ? "disabled" : ""}>
+                Buy Now
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function resetFilters() {
+      state.selectedCategory = "All Products";
+      state.searchQuery = "";
+      state.availabilityFilter = "all";
+      state.sortBy = "featured";
+      document.getElementById("desktopSearchInput").value = "";
+      document.getElementById("mobileSearchInput").value = "";
+      document.getElementById("availabilityFilter").value = "all";
+      document.getElementById("sortSelect").value = "featured";
+      renderCategories();
+      renderProducts();
+    }
+
+    /* ==========================================================================
+       8. PRODUCT DETAILS MODAL & RELATED PRODUCTS
+       ========================================================================== */
+    function openProductModal(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const discount = calcDiscountPercent(product.originalPrice, product.sellingPrice);
+      const inStock = product.stock > 0;
+      const related = state.products
+        .filter(p => p.category === product.category && p.id !== product.id)
+        .slice(0, 3);
+
+      const modalBody = document.getElementById("productModalBody");
+      modalBody.innerHTML = `
+        <div class="pd-grid">
+          <div class="pd-img">
+            <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" />
+          </div>
+          <div>
+            <div class="product-cat">${escapeHTML(product.category)}</div>
+            <h2 id="pdModalTitle" style="font-size: 1.35rem; margin-bottom: 8px;">${escapeHTML(product.name)}</h2>
+            <div class="product-rating">
+              <span class="rating-pill">&#9733; ${product.rating.toFixed(1)}</span>
+              <span style="color: var(--text-muted);">Product Code: ${escapeHTML(product.id)}</span>
+            </div>
+            <div class="product-price-row" style="margin: 12px 0;">
+              <span class="selling-price" style="font-size: 1.5rem;">${formatINR(product.sellingPrice)}</span>
+              <span class="original-price">${formatINR(product.originalPrice)}</span>
+              ${discount > 0 ? `<span style="color: var(--success); font-weight: 700; font-size: 0.9rem;">(${discount}% OFF)</span>` : ""}
+            </div>
+            <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 12px;">
+              ${escapeHTML(product.description)}
+            </p>
+            <table class="pd-meta-table">
+              <tr><td>Availability</td><td><strong>${inStock ? `In Stock (${product.stock} units)` : "Out of Stock"}</strong></td></tr>
+              <tr><td>Delivery</td><td>Free above &#8377;499 (&#8377;49 below &#8377;499)</td></tr>
+              <tr><td>Return Policy</td><td>7-Day Replacement / Refund on damaged items</td></tr>
+            </table>
+            <div style="display: flex; gap: 10px; margin-top: 16px;">
+              <button type="button" class="btn btn-accent" id="modalAddCartBtn" ${!inStock ? "disabled" : ""}>Add to Cart</button>
+              <button type="button" class="btn btn-primary" id="modalBuyNowBtn" ${!inStock ? "disabled" : ""}>Buy Now</button>
+            </div>
+          </div>
+        </div>
+        ${related.length > 0 ? `
+          <div style="border-top: 1px solid var(--border); padding-top: 16px;">
+            <h4>Related Products in ${escapeHTML(product.category)}</h4>
+            <div class="related-grid">
+              ${related.map(r => `
+                <div class="related-card" data-related-id="${escapeHTML(r.id)}">
+                  <img src="${escapeHTML(r.image)}" alt="${escapeHTML(r.name)}" />
+                  <div style="font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHTML(r.name)}</div>
+                  <div style="font-size: 0.85rem; font-weight: 800; color: var(--primary);">${formatINR(r.sellingPrice)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+      `;
+
+      document.getElementById("modalAddCartBtn").addEventListener("click", () => {
+        addToCart(product.id, 1);
+      });
+
+      document.getElementById("modalBuyNowBtn").addEventListener("click", () => {
+        addToCart(product.id, 1, false);
+        closeProductModal();
+        openCheckoutView();
+      });
+
+      modalBody.querySelectorAll("[data-related-id]").forEach(el => {
+        el.addEventListener("click", () => openProductModal(el.getAttribute("data-related-id")));
+      });
+
+      document.getElementById("productModal").classList.remove("hidden");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.add("hidden");
+    }
+
+    /* ==========================================================================
+       9. SHOPPING CART LOGIC & DRAWER RENDERING
+       ========================================================================== */
+    function getCartTotals() {
+      let totalQty = 0;
+      let totalMrp = 0;
+      let subtotal = 0;
+      const detailedItems = [];
+
+      state.cart.forEach(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (!prod || prod.stock <= 0) return;
+        const safeQty = Math.min(item.qty, prod.stock);
+        totalQty += safeQty;
+        totalMrp += prod.originalPrice * safeQty;
+        subtotal += prod.sellingPrice * safeQty;
+        detailedItems.push({
+          product: prod,
+          qty: safeQty,
+          lineTotal: prod.sellingPrice * safeQty
+        });
+      });
+
+      const discountSavings = Math.max(0, totalMrp - subtotal);
+      const deliveryCharge = subtotal === 0 ? 0 : (subtotal >= APP_CONFIG.freeShippingThreshold ? 0 : APP_CONFIG.standardDeliveryFee);
+      const finalTotal = subtotal + deliveryCharge;
+
+      return {
+        detailedItems,
+        totalQty,
+        totalMrp,
+        discountSavings,
+        subtotal,
+        deliveryCharge,
+        finalTotal
+      };
+    }
+
+    function addToCart(productId, qty = 1, notify = true) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product || product.stock <= 0) {
+        showToast("This product is currently out of stock.");
+        return;
+      }
+
+      const existing = state.cart.find(item => item.productId === productId);
+      if (existing) {
+        if (existing.qty + qty > product.stock) {
+          showToast(`Maximum available stock (${product.stock}) reached.`);
+          existing.qty = product.stock;
+        } else {
+          existing.qty += qty;
+          if (notify) showToast(`Updated quantity for "${product.name}"`);
+        }
+      } else {
+        state.cart.push({ productId, qty: Math.min(qty, product.stock) });
+        if (notify) showToast(`Added "${product.name}" to cart`);
+      }
+
+      saveCartToStorage();
+      updateCartUI();
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex(item => item.productId === productId);
+      if (idx === -1) return;
+      const product = state.products.find(p => p.id === productId);
+      const nextQty = state.cart[idx].qty + delta;
+
+      if (nextQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else if (product && nextQty > product.stock) {
+        showToast(`Only ${product.stock} units available in stock.`);
+        state.cart[idx].qty = product.stock;
+      } else {
+        state.cart[idx].qty = nextQty;
+      }
+
+      saveCartToStorage();
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(item => item.productId !== productId);
+      saveCartToStorage();
+      updateCartUI();
+      showToast("Item removed from cart.");
+    }
+
+    function updateCartUI() {
+      const totals = getCartTotals();
+      document.getElementById("headerCartCount").textContent = totals.totalQty;
+      document.getElementById("drawerCartCount").textContent = totals.totalQty;
+      document.getElementById("cartMrpTotal").textContent = formatINR(totals.totalMrp);
+      document.getElementById("cartDiscountTotal").textContent = "-" + formatINR(totals.discountSavings);
+      document.getElementById("cartSubtotal").textContent = formatINR(totals.subtotal);
+      document.getElementById("cartDelivery").textContent = totals.deliveryCharge === 0 && totals.subtotal > 0 ? "FREE" : formatINR(totals.deliveryCharge);
+      document.getElementById("cartFinalTotal").textContent = formatINR(totals.finalTotal);
+
+      const container = document.getElementById("cartItemsContainer");
+      const checkoutBtn = document.getElementById("proceedCheckoutBtn");
+
+      if (totals.detailedItems.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 48px 16px; color: var(--text-muted);">
+            <div style="font-size: 2.4rem; margin-bottom: 10px;">&#128722;</div>
+            <h4 style="color: var(--text-main); margin-bottom: 6px;">Your ShopNest cart is empty</h4>
+            <p style="font-size: 0.85rem;">Add products from the store to see them here.</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+        checkoutBtn.style.opacity = "0.5";
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      checkoutBtn.style.opacity = "1";
+      container.innerHTML = "";
+
+      totals.detailedItems.forEach(({ product, qty, lineTotal }) => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" />
+          <div class="cart-item-info">
+            <div style="font-size: 0.88rem; font-weight: 700; margin-bottom: 3px;">${escapeHTML(product.name)}</div>
+            <div style="font-size: 0.84rem; color: var(--text-secondary);">
+              ${formatINR(product.sellingPrice)} &times; ${qty} = <strong>${formatINR(lineTotal)}</strong>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 6px;">
+              <div class="qty-controls">
+                <button type="button" data-dec-id="${escapeHTML(product.id)}" aria-label="Decrease quantity">-</button>
+                <span>${qty}</span>
+                <button type="button" data-inc-id="${escapeHTML(product.id)}" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" style="font-size: 0.78rem; color: var(--danger); font-weight: 600;" data-rem-id="${escapeHTML(product.id)}">Remove</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function openCartDrawer() {
+      updateCartUI();
+      document.getElementById("cartDrawerOverlay").classList.remove("hidden");
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cartDrawerOverlay").classList.add("hidden");
+    }
+
+    /* ==========================================================================
+       10. CHECKOUT, INPUT VALIDATION, ORDER CREATION & RAZORPAY PREP
+       ========================================================================== */
+    function openCheckoutView() {
+      const totals = getCartTotals();
+      if (totals.detailedItems.length === 0) {
+        showToast("Please add at least one product to checkout.");
+        return;
+      }
+
+      // Prefill from active session if signed in
+      if (state.session) {
+        const nameEl = document.getElementById("chkFullName");
+        const emailEl = document.getElementById("chkEmail");
+        const mobEl = document.getElementById("chkMobile");
+        if (!nameEl.value) nameEl.value = state.session.name || "";
+        if (!emailEl.value) emailEl.value = state.session.email || "";
+        if (!mobEl.value) mobEl.value = state.session.mobile || "";
+      }
+
+      const itemsList = document.getElementById("checkoutItemsList");
+      itemsList.innerHTML = totals.detailedItems.map(({ product, qty, lineTotal }) => `
+        <div style="display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem;">
+          <div>
+            <strong>${escapeHTML(product.name)}</strong>
+            <div style="color: var(--text-muted); font-size: 0.78rem;">Qty: ${qty} &times; ${formatINR(product.sellingPrice)}</div>
+          </div>
+          <div style="font-weight: 700;">${formatINR(lineTotal)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("chkMrpTotal").textContent = formatINR(totals.totalMrp);
+      document.getElementById("chkDiscountTotal").textContent = "-" + formatINR(totals.discountSavings);
+      document.getElementById("chkSubtotal").textContent = formatINR(totals.subtotal);
+      document.getElementById("chkDelivery").textContent = totals.deliveryCharge === 0 ? "FREE" : formatINR(totals.deliveryCharge);
+      document.getElementById("chkFinalTotal").textContent = formatINR(totals.finalTotal);
+
+      switchView("viewCheckout");
+    }
+
+    function validateCheckoutInputs() {
+      const fullName = document.getElementById("chkFullName").value.trim();
+      const mobile = document.getElementById("chkMobile").value.trim();
+      const email = document.getElementById("chkEmail").value.trim();
+      const address = document.getElementById("chkAddress").value.trim();
+      const city = document.getElementById("chkCity").value.trim();
+      const stateVal = document.getElementById("chkState").value.trim();
+      const pin = document.getElementById("chkPin").value.trim();
+
+      const errors = {
+        FullName: "",
+        Mobile: "",
+        Email: "",
+        Address: "",
+        City: "",
+        State: "",
+        Pin: ""
+      };
+
+      let isValid = true;
+
+      if (!/^[a-zA-Z\s.'-]{3,60}$/.test(fullName)) {
+        errors.FullName = "Enter a valid full name (3–60 letters).";
+        isValid = false;
+      }
+      if (!/^[6-9]\d{9}$/.test(mobile)) {
+        errors.Mobile = "Enter a valid 10-digit Indian mobile number starting with 6–9.";
+        isValid = false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        errors.Email = "Enter a valid email address.";
+        isValid = false;
+      }
+      if (address.length < 10 || address.length > 250) {
+        errors.Address = "Enter a complete delivery address (10–250 characters).";
+        isValid = false;
+      }
+      if (!/^[a-zA-Z\s]{2,50}$/.test(city)) {
+        errors.City = "Enter a valid city name.";
+        isValid = false;
+      }
+      if (!stateVal) {
+        errors.State = "Please select your State or Union Territory.";
+        isValid = false;
+      }
+      if (!/^[1-9][0-9]{5}$/.test(pin)) {
+        errors.Pin = "Enter a valid 6-digit Indian PIN code.";
+        isValid = false;
+      }
+
+      Object.keys(errors).forEach(key => {
+        document.getElementById("err" + key).textContent = errors[key];
+      });
+
+      return isValid
+        ? { fullName, mobile, email, address, city, state: stateVal, pin }
+        : null;
+    }
+
+    function generateUniqueOrderId() {
+      const now = new Date();
+      const datePart = now.toISOString().slice(0, 10).replace(/-/g, "");
+      const randBytes = new Uint32Array(1);
+      window.crypto.getRandomValues(randBytes);
+      const code = (randBytes[0] % 900000 + 100000).toString();
+      return `ORD-${datePart}-${code}`;
+    }
+
+    /**
+     * Razorpay Integration Preparation Handler
+     * SECURITY RULE:
+     * - Never stores Razorpay Secret Key in frontend.
+     * - Calls backend POST /api/v1/payments/create-order to generate razorpay_order_id.
+     * - Verifies payment signature on backend POST /api/v1/payments/verify before marking Paid.
+     * - Remains disabled until APP_CONFIG.razorpayEnabled === true and backend is live.
+     */
+    async function initiateRazorpayCheckoutFlow(orderPayload) {
+      if (!APP_CONFIG.razorpayEnabled) {
+        return {
+          status: "DISABLED_AWAITING_BACKEND",
+          message: "Razorpay gateway is disabled until backend credentials & merchant approval are configured."
+        };
+      }
+      // Production reference flow when backend is connected:
+      // 1. const res = await fetch(`${APP_CONFIG.apiBaseUrl}/payments/create-order`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderId: orderPayload.orderId }) });
+      // 2. Open window.Razorpay({ key: serverData.razorpayKeyId, amount: serverData.amountPaise, currency: "INR", order_id: serverData.razorpayOrderId, handler: async (response) => { await verifyPaymentOnServer(response); } });
+      return { status: "READY" };
+    }
+
+    async function handleCheckoutSubmit(e) {
+      e.preventDefault();
+
+      // Prevent duplicate submission clicks
+      if (state.isSubmittingOrder) return;
+
+      const customer = validateCheckoutInputs();
+      if (!customer) {
+        showToast("Please fix the highlighted delivery details.");
+        return;
+      }
+
+      const totals = getCartTotals();
+      if (totals.detailedItems.length === 0) {
+        showToast("Your cart is empty.");
+        return;
+      }
+
+      // Idempotency / duplicate order guard
+      const idempotencyFingerprint = JSON.stringify({
+        email: customer.email,
+        pin: customer.pin,
+        items: totals.detailedItems.map(i => ({ id: i.product.id, qty: i.qty })),
+        total: totals.finalTotal
+      });
+
+      if (state.lastSubmittedFingerprint === idempotencyFingerprint) {
+        showToast("Duplicate order prevented: This exact order was just submitted.");
+        return;
+      }
+
+      const paymentMode = document.getElementById("chkPaymentMethod").value;
+      if (paymentMode === "RAZORPAY_ONLINE" && !APP_CONFIG.razorpayEnabled) {
+        showToast("Razorpay is disabled until backend & KYC approval. Switch to Pending Verification Order or connect backend.");
+        return;
+      }
+
+      state.isSubmittingOrder = true;
+      const submitBtn = document.getElementById("placeOrderBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creating Order Record...";
+
+      try {
+        const orderId = generateUniqueOrderId();
+        const newOrder = {
+          orderId,
+          orderDate: new Date().toISOString(),
+          customer,
+          items: totals.detailedItems.map(i => ({
+            productId: i.product.id,
+            name: i.product.name,
+            qty: i.qty,
+            unitPrice: i.product.sellingPrice,
+            lineTotal: i.lineTotal
+          })),
+          pricing: {
+            mrpTotal: totals.totalMrp,
+            discount: totals.discountSavings,
+            subtotal: totals.subtotal,
+            delivery: totals.deliveryCharge,
+            finalAmount: totals.finalTotal
+          },
+          // SECURITY: Never mark paymentStatus as "Paid" from frontend without server signature verification
+          orderStatus: "Pending",
+          paymentStatus: "Pending Backend Verification",
+          paymentMethod: paymentMode
+        };
+
+        await initiateRazorpayCheckoutFlow(newOrder);
+
+        // Deduct local preview stock & record order
+        newOrder.items.forEach(item => {
+          const prod = state.products.find(p => p.id === item.productId);
+          if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
+        });
+
+        state.orders.unshift(newOrder);
+        state.lastSubmittedFingerprint = idempotencyFingerprint;
+        state.cart = [];
+
+        saveOrdersToStorage();
+        saveCartToStorage();
+        updateCartUI();
+        renderProducts();
+        showOrderConfirmationModal(newOrder);
+      } finally {
+        state.isSubmittingOrder = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Validate & Create Order Request";
+      }
+    }
+
+    function showOrderConfirmationModal(order) {
+      const body = document.getElementById("orderConfirmBody");
+      body.innerHTML = `
+        <div style="text-align: center; padding: 8px 0 16px;">
+          <div style="width: 54px; height: 54px; border-radius: 50%; background: var(--warning-bg); color: var(--warning); display: grid; place-items: center; font-size: 1.6rem; margin: 0 auto 12px;">&#128230;</div>
+          <h3 style="margin-bottom: 6px;">Order Request Created</h3>
+          <p style="font-size: 0.86rem; color: var(--text-secondary);">
+            Order ID: <strong>${escapeHTML(order.orderId)}</strong>
+          </p>
+        </div>
+        <div style="background: var(--bg-muted); padding: 14px; border-radius: var(--radius-md); font-size: 0.85rem; margin-bottom: 14px;">
+          <div style="margin-bottom: 6px;"><strong>Order Status:</strong> <span class="status-pill status-${escapeHTML(order.orderStatus)}">${escapeHTML(order.orderStatus)}</span></div>
+          <div style="margin-bottom: 6px;"><strong>Payment Status:</strong> ${escapeHTML(order.paymentStatus)}</div>
+          <div style="margin-bottom: 6px;"><strong>Payable Amount:</strong> ${formatINR(order.pricing.finalAmount)}</div>
+          <div><strong>Deliver To:</strong> ${escapeHTML(order.customer.fullName)}, ${escapeHTML(order.customer.city)}, ${escapeHTML(order.customer.state)} - ${escapeHTML(order.customer.pin)}</div>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px;">
+          Note: Payment remains unverified until processed by your secure backend and Razorpay webhook/signature check.
+        </p>
+        <button type="button" class="btn btn-primary" id="viewMyOrdersAfterConfirm" style="width: 100%;">View Order History</button>
+      `;
+
+      document.getElementById("viewMyOrdersAfterConfirm").addEventListener("click", () => {
+        document.getElementById("orderConfirmModal").classList.add("hidden");
+        openAccountView();
+      });
+
+      document.getElementById("orderConfirmModal").classList.remove("hidden");
+    }
+
+    /* ==========================================================================
+       11. CUSTOMER ACCOUNT & ORDER HISTORY RENDERING
+       ========================================================================== */
+    function updateAccountHeaderLabel() {
+      const label = document.getElementById("navAccountLabel");
+      label.textContent = state.session ? state.session.name.split(" ")[0] : "Account";
+    }
+
+    function openAccountView() {
+      renderAccountState();
+      switchView("viewAccount");
+    }
+
+    function renderAccountState() {
+      updateAccountHeaderLabel();
+      const authSec = document.getElementById("authSection");
+      const dashSec = document.getElementById("profileDashboard");
+
+      if (!state.session) {
+        authSec.classList.remove("hidden");
+        dashSec.classList.add("hidden");
+        return;
+      }
+
+      authSec.classList.add("hidden");
+      dashSec.classList.remove("hidden");
+      document.getElementById("profileWelcome").textContent = `Welcome, ${state.session.name}`;
+      document.getElementById("profileEmailDisplay").textContent = `${state.session.email} ${state.session.mobile ? "• +91-" + state.session.mobile : ""}`;
+      document.getElementById("profNameInput").value = state.session.name;
+      document.getElementById("profMobileInput").value = state.session.mobile || "";
+
+      renderCustomerOrders();
+      renderSavedAddresses();
+    }
+
+    function renderCustomerOrders() {
+      const container = document.getElementById("customerOrdersContainer");
+      if (state.orders.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted); padding: 16px 0;">No orders found yet. Place an order from the store to see order tracking here.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.orders.map(ord => `
+        <div style="border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px;">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 10px;">
+            <div>
+              <strong>${escapeHTML(ord.orderId)}</strong>
+              <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 8px;">${new Date(ord.orderDate).toLocaleString("en-IN")}</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span class="status-pill status-${escapeHTML(ord.orderStatus)}">${escapeHTML(ord.orderStatus)}</span>
+              <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);">Payment: ${escapeHTML(ord.paymentStatus)}</span>
+            </div>
+          </div>
+          <div style="font-size: 0.86rem; margin-bottom: 8px;">
+            ${ord.items.map(i => `${escapeHTML(i.name)} (&times;${i.qty})`).join(", ")}
+          </div>
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.84rem; color: var(--text-secondary);">
+            <span>Delivery: ${escapeHTML(ord.customer.address)}, ${escapeHTML(ord.customer.city)} - ${escapeHTML(ord.customer.pin)}</span>
+            <strong>Total: ${formatINR(ord.pricing.finalAmount)}</strong>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderSavedAddresses() {
+      const list = document.getElementById("savedAddressesList");
+      if (state.savedAddresses.length === 0) {
+        list.innerHTML = `<p style="color: var(--text-muted); font-size: 0.86rem;">No saved addresses yet.</p>`;
+        return;
+      }
+      list.innerHTML = state.savedAddresses.map((addr, index) => `
+        <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+          <div>
+            <strong>${escapeHTML(addr.label)}</strong> (PIN: ${escapeHTML(addr.pin)})
+            <div style="font-size: 0.84rem; color: var(--text-secondary);">${escapeHTML(addr.line)}</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-del-addr="${index}">Delete</button>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-del-addr]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-del-addr"));
+          state.savedAddresses.splice(idx, 1);
+          saveAddressesToStorage();
+          renderSavedAddresses();
+          showToast("Address removed.");
+        });
+      });
+    }
+
+    /* ==========================================================================
+       12. ADMIN DASHBOARD UI PREPARATION RENDERING
+       ========================================================================== */
+    const ORDER_STATUSES = ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled", "Refunded"];
+
+    function openAdminView() {
+      renderAdminProducts();
+      renderAdminOrders();
+      renderAdminCustomers();
+      switchView("viewAdmin");
+    }
+
+    function renderAdminProducts() {
+      const tbody = document.getElementById("adminProductsTbody");
+      tbody.innerHTML = state.products.map(p => {
+        const disc = calcDiscountPercent(p.originalPrice, p.sellingPrice);
+        return `
+          <tr>
+            <td><strong>${escapeHTML(p.id)}</strong></td>
+            <td>${escapeHTML(p.name)}</td>
+            <td>${escapeHTML(p.category)}</td>
+            <td><del>${formatINR(p.originalPrice)}</del> <strong>${formatINR(p.sellingPrice)}</strong></td>
+            <td>${disc}%</td>
+            <td>${p.stock}</td>
+            <td style="white-space: nowrap;">
+              <button type="button" class="btn btn-outline btn-sm" data-adm-edit="${escapeHTML(p.id)}">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" data-adm-del="${escapeHTML(p.id)}">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-adm-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const prod = state.products.find(p => p.id === btn.getAttribute("data-adm-edit"));
+          if (!prod) return;
+          document.getElementById("admProdEditId").value = prod.id;
+          document.getElementById("admProdName").value = prod.name;
+          document.getElementById("admProdCat").value = prod.category;
+          document.getElementById("admProdOrigPrice").value = prod.originalPrice;
+          document.getElementById("admProdSellPrice").value = prod.sellingPrice;
+          document.getElementById("admProdStock").value = prod.stock;
+          document.getElementById("admProdImg").value = prod.image;
+          document.getElementById("admProdDesc").value = prod.description;
+          document.getElementById("adminProductFormTitle").textContent = `Editing Product: ${prod.id}`;
+        });
+      });
+
+      tbody.querySelectorAll("[data-adm-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-adm-del");
+          state.products = state.products.filter(p => p.id !== id);
+          renderAdminProducts();
+          renderProducts();
+          showToast(`Product ${id} removed from session preview.`);
+        });
+      });
+    }
+
+    function renderAdminOrders() {
+      const container = document.getElementById("adminOrdersContainer");
+      if (state.orders.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted);">No orders placed in this session yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Payment Status</th>
+                <th>Order Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.orders.map((ord, idx) => `
+                <tr>
+                  <td><strong>${escapeHTML(ord.orderId)}</strong><br><small>${new Date(ord.orderDate).toLocaleDateString("en-IN")}</small></td>
+                  <td>${escapeHTML(ord.customer.fullName)}<br><small>${escapeHTML(ord.customer.mobile)} • ${escapeHTML(ord.customer.city)}</small></td>
+                  <td><strong>${formatINR(ord.pricing.finalAmount)}</strong></td>
+                  <td>${escapeHTML(ord.paymentStatus)}</td>
+                  <td>
+                    <select class="select-control" data-ord-status-idx="${idx}">
+                      ${ORDER_STATUSES.map(st => `<option value="${st}" ${ord.orderStatus === st ? "selected" : ""}>${st}</option>`).join("")}
+                    </select>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      container.querySelectorAll("[data-ord-status-idx]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const idx = Number(sel.getAttribute("data-ord-status-idx"));
+          if (state.orders[idx]) {
+            state.orders[idx].orderStatus = sel.value;
+            saveOrdersToStorage();
+            showToast(`Order ${state.orders[idx].orderId} updated to ${sel.value}.`);
+          }
+        });
+      });
+    }
+
+    function renderAdminCustomers() {
+      const container = document.getElementById("adminCustomersList");
+      const uniqueCustomers = new Map();
+      if (state.session) {
+        uniqueCustomers.set(state.session.email, {
+          name: state.session.name,
+          email: state.session.email,
+          mobile: state.session.mobile || "N/A",
+          ordersCount: state.orders.filter(o => o.customer.email === state.session.email).length
+        });
+      }
+      state.orders.forEach(o => {
+        if (!uniqueCustomers.has(o.customer.email)) {
+          uniqueCustomers.set(o.customer.email, {
+            name: o.customer.fullName,
+            email: o.customer.email,
+            mobile: o.customer.mobile,
+            ordersCount: 1
+          });
+        }
+      });
+
+      if (uniqueCustomers.size === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted);">No session customer records yet. Connect backend API for full customer database.</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Mobile</th><th>Session Orders</th></tr>
+            </thead>
+            <tbody>
+              ${Array.from(uniqueCustomers.values()).map(c => `
+                <tr>
+                  <td>${escapeHTML(c.name)}</td>
+                  <td>${escapeHTML(c.email)}</td>
+                  <td>${escapeHTML(c.mobile)}</td>
+                  <td>${c.ordersCount}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       13. LEGAL & BUSINESS SECTIONS RENDERING
+       ========================================================================== */
+    function openLegalView(sectionKey = "about") {
+      state.activeLegalKey = LEGAL_SECTIONS[sectionKey] ? sectionKey : "about";
+      document.querySelectorAll(".legal-nav button").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-legal") === state.activeLegalKey);
+      });
+
+      const panel = document.getElementById("legalContentPanel");
+      panel.innerHTML = LEGAL_SECTIONS[state.activeLegalKey].html;
+
+      const contactForm = document.getElementById("legalContactForm");
+      if (contactForm) {
+        contactForm.addEventListener("submit", e => {
+          e.preventDefault();
+          showToast("Support inquiry validated. Connect backend /api/v1/support to dispatch emails.");
+          contactForm.reset();
+        });
+      }
+
+      switchView("viewLegal");
+    }
+
+    /* ==========================================================================
+       14. EVENT LISTENERS & INITIALIZATION
+       ========================================================================== */
+    function bindEvents() {
+      // Navigation buttons
+      document.getElementById("brandHomeBtn").addEventListener("click", e => {
+        e.preventDefault();
+        switchView("viewStorefront");
+      });
+      document.getElementById("navHomeBtn").addEventListener("click", () => switchView("viewStorefront"));
+      document.getElementById("navAccountBtn").addEventListener("click", openAccountView);
+      document.getElementById("navAdminBtn").addEventListener("click", openAdminView);
+      document.getElementById("navCartBtn").addEventListener("click", openCartDrawer);
+      document.getElementById("heroPoliciesBtn").addEventListener("click", () => openLegalView("about"));
+
+      // Back to store buttons
+      document.getElementById("backToStoreFromCheckout").addEventListener("click", () => switchView("viewStorefront"));
+      document.getElementById("backToStoreFromAccount").addEventListener("click", () => switchView("viewStorefront"));
+      document.getElementById("backToStoreFromAdmin").addEventListener("click", () => switchView("viewStorefront"));
+      document.getElementById("backToStoreFromLegal").addEventListener("click", () => switchView("viewStorefront"));
+
+      // Search forms (Desktop & Mobile)
+      function handleSearch(inputEl) {
+        state.searchQuery = inputEl.value;
+        document.getElementById("desktopSearchInput").value = state.searchQuery;
+        document.getElementById("mobileSearchInput").value = state.searchQuery;
+        switchView("viewStorefront");
+        renderProducts();
+      }
+
+      document.getElementById("desktopSearchForm").addEventListener("submit", e => {
+        e.preventDefault();
+        handleSearch(document.getElementById("desktopSearchInput"));
+      });
+      document.getElementById("desktopSearchInput").addEventListener("input", e => {
+        handleSearch(e.target);
+      });
+
+      document.getElementById("mobileSearchForm").addEventListener("submit", e => {
+        e.preventDefault();
+        handleSearch(document.getElementById("mobileSearchInput"));
+      });
+      document.getElementById("mobileSearchInput").addEventListener("input", e => {
+        handleSearch(e.target);
+      });
+
+      // Filters & Sorting
+      document.getElementById("availabilityFilter").addEventListener("change", e => {
+        state.availabilityFilter = e.target.value;
+        renderProducts();
+      });
+      document.getElementById("sortSelect").addEventListener("change", e => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+      document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+
+      // Product Grid Event Delegation
+      document.getElementById("productGrid").addEventListener("click", e => {
+        const viewTarget = e.target.closest("[data-view-id]");
+        if (viewTarget) {
+          openProductModal(viewTarget.getAttribute("data-view-id"));
+          return;
+        }
+        const addTarget = e.target.closest("[data-add-id]");
+        if (addTarget) {
+          addToCart(addTarget.getAttribute("data-add-id"), 1);
+          return;
+        }
+        const buyTarget = e.target.closest("[data-buy-id]");
+        if (buyTarget) {
+          addToCart(buyTarget.getAttribute("data-buy-id"), 1, false);
+          openCheckoutView();
+        }
+      });
+
+      // Modals & Cart Drawer Controls
+      document.getElementById("closeProductModal").addEventListener("click", closeProductModal);
+      document.getElementById("productModal").addEventListener("click", e => {
+        if (e.target.id === "productModal") closeProductModal();
+      });
+
+      document.getElementById("closeOrderConfirmModal").addEventListener("click", () => {
+        document.getElementById("orderConfirmModal").classList.add("hidden");
+      });
+
+      document.getElementById("closeCartDrawer").addEventListener("click", closeCartDrawer);
+      document.getElementById("cartDrawerOverlay").addEventListener("click", e => {
+        if (e.target.id === "cartDrawerOverlay") closeCartDrawer();
+      });
+
+      document.getElementById("cartItemsContainer").addEventListener("click", e => {
+        const inc = e.target.closest("[data-inc-id]");
+        if (inc) { updateCartQty(inc.getAttribute("data-inc-id"), 1); return; }
+        const dec = e.target.closest("[data-dec-id]");
+        if (dec) { updateCartQty(dec.getAttribute("data-dec-id"), -1); return; }
+        const rem = e.target.closest("[data-rem-id]");
+        if (rem) { removeFromCart(rem.getAttribute("data-rem-id")); }
+      });
+
+      document.getElementById("proceedCheckoutBtn").addEventListener("click", () => {
+        closeCartDrawer();
+        openCheckoutView();
+      });
+
+      // Checkout Form Submit
+      document.getElementById("checkoutForm").addEventListener("submit", handleCheckoutSubmit);
+
+      // Account Auth Tabs
+      document.querySelectorAll("[data-auth-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tab = btn.getAttribute("data-auth-tab");
+          document.querySelectorAll("[data-auth-tab]").forEach(b => b.classList.toggle("active", b === btn));
+          document.getElementById("loginForm").classList.toggle("hidden", tab !== "login");
+          document.getElementById("registerForm").classList.toggle("hidden", tab !== "register");
+          document.getElementById("forgotForm").classList.toggle("hidden", tab !== "forgot");
+        });
+      });
+
+      // Login / Register / Forgot Forms (Never store password in localStorage)
+      document.getElementById("loginForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        if (!email) return;
+        state.session = {
+          name: email.split("@")[0].replace(/[^a-zA-Z0-9]/g, " "),
+          email,
+          mobile: ""
+        };
+        saveSessionToStorage();
+        e.target.reset();
+        renderAccountState();
+        showToast("Signed in (UI session). Connect Firebase Auth for production.");
+      });
+
+      document.getElementById("registerForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const mobile = document.getElementById("regMobile").value.trim();
+        if (!/^[6-9]\d{9}$/.test(mobile)) {
+          showToast("Please enter a valid 10-digit Indian mobile number.");
+          return;
+        }
+        state.session = { name, email, mobile };
+        saveSessionToStorage();
+        e.target.reset();
+        renderAccountState();
+        showToast("Account created (UI session). Connect Firebase Auth for production.");
+      });
+
+      document.getElementById("forgotForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const email = document.getElementById("forgotEmail").value.trim();
+        e.target.reset();
+        showToast(`Password reset request prepared for ${email}. Connect Firebase Auth sendPasswordResetEmail().`);
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        state.session = null;
+        saveSessionToStorage();
+        renderAccountState();
+        showToast("Logged out safely.");
+      });
+
+      // Profile Tabs
+      document.querySelectorAll("[data-prof-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tab = btn.getAttribute("data-prof-tab");
+          document.querySelectorAll("[data-prof-tab]").forEach(b => b.classList.toggle("active", b === btn));
+          document.getElementById("profTabOrders").classList.toggle("hidden", tab !== "orders");
+          document.getElementById("profTabProfile").classList.toggle("hidden", tab !== "profile");
+          document.getElementById("profTabAddresses").classList.toggle("hidden", tab !== "addresses");
+          document.getElementById("profTabSecurity").classList.toggle("hidden", tab !== "security");
+        });
+      });
+
+      document.getElementById("updateProfileForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!state.session) return;
+        state.session.name = document.getElementById("profNameInput").value.trim();
+        state.session.mobile = document.getElementById("profMobileInput").value.trim();
+        saveSessionToStorage();
+        renderAccountState();
+        showToast("Profile details updated.");
+      });
+
+      document.getElementById("addAddressForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const label = document.getElementById("addrLabel").value.trim();
+        const pin = document.getElementById("addrPin").value.trim();
+        const line = document.getElementById("addrLine").value.trim();
+        if (!/^[1-9][0-9]{5}$/.test(pin)) {
+          showToast("Enter a valid 6-digit PIN code.");
+          return;
+        }
+        state.savedAddresses.push({ label, pin, line });
+        saveAddressesToStorage();
+        e.target.reset();
+        renderSavedAddresses();
+        showToast("Delivery address saved.");
+      });
+
+      document.getElementById("changePasswordForm").addEventListener("submit", e => {
+        e.preventDefault();
+        e.target.reset();
+        showToast("Password change requires active Firebase Auth / Backend re-authentication.");
+      });
+
+      // Admin Tabs & Forms
+      document.querySelectorAll("[data-admin-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tab = btn.getAttribute("data-admin-tab");
+          document.querySelectorAll("[data-admin-tab]").forEach(b => b.classList.toggle("active", b === btn));
+          document.getElementById("adminTabProducts").classList.toggle("hidden", tab !== "products");
+          document.getElementById("adminTabOrders").classList.toggle("hidden", tab !== "orders");
+          document.getElementById("adminTabCategories").classList.toggle("hidden", tab !== "categories");
+          document.getElementById("adminTabCustomers").classList.toggle("hidden", tab !== "customers");
+        });
+      });
+
+      document.getElementById("adminProductForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const editId = document.getElementById("admProdEditId").value.trim();
+        const name = document.getElementById("admProdName").value.trim();
+        const category = document.getElementById("admProdCat").value;
+        const originalPrice = Number(document.getElementById("admProdOrigPrice").value);
+        const sellingPrice = Number(document.getElementById("admProdSellPrice").value);
+        const stock = Number(document.getElementById("admProdStock").value);
+        const image = document.getElementById("admProdImg").value.trim();
+        const description = document.getElementById("admProdDesc").value.trim();
+
+        if (sellingPrice > originalPrice) {
+          showToast("Selling price cannot exceed Original MRP.");
+          return;
+        }
+
+        if (editId) {
+          const idx = state.products.findIndex(p => p.id === editId);
+          if (idx !== -1) {
+            state.products[idx] = { ...state.products[idx], name, category, originalPrice, sellingPrice, stock, image, description };
+            showToast(`Product ${editId} updated (UI preview).`);
+          }
+        } else {
+          const newId = "SN-" + (1000 + state.products.length + 1);
+          state.products.unshift({
+            id: newId,
+            name,
+            category,
+            description,
+            originalPrice,
+            sellingPrice,
+            rating: 4.5,
+            stock,
+            image
+          });
+          showToast(`Product ${newId} added (UI preview).`);
+        }
+
+        e.target.reset();
+        document.getElementById("admProdEditId").value = "";
+        document.getElementById("adminProductFormTitle").textContent = "Add / Edit Product";
+        renderAdminProducts();
+        renderProducts();
+      });
+
+      document.getElementById("admCancelEditBtn").addEventListener("click", () => {
+        document.getElementById("adminProductForm").reset();
+        document.getElementById("admProdEditId").value = "";
+        document.getElementById("adminProductFormTitle").textContent = "Add / Edit Product";
+      });
+
+      document.getElementById("addCategoryBtn").addEventListener("click", () => {
+        const val = document.getElementById("newCategoryInput").value.trim();
+        if (!val || state.categories.includes(val)) {
+          showToast("Enter a unique category name.");
+          return;
+        }
+        state.categories.push(val);
+        document.getElementById("newCategoryInput").value = "";
+        renderCategories();
+        showToast(`Category "${val}" added.`);
+      });
+
+      // Legal Navigation
+      document.querySelectorAll(".legal-nav button").forEach(btn => {
+        btn.addEventListener("click", () => openLegalView(btn.getAttribute("data-legal")));
+      });
+      document.querySelectorAll("[data-open-legal]").forEach(btn => {
+        btn.addEventListener("click", () => openLegalView(btn.getAttribute("data-open-legal")));
+      });
+      document.getElementById("footerOrdersLink").addEventListener("click", openAccountView);
+    }
+
+    /* ==========================================================================
+       15. FIREBASE SDK LOADER, AUTH, FIRESTORE & CONFIG MANAGER
+       ========================================================================== */
+    const FIREBASE_STORAGE_KEY = "shopnest_firebase_config_v1";
+    const FIREBASE_SDK_VERSION = "10.13.1";
+
+    const fbRuntime = {
+      config: null,
+      apiBaseUrl: "",
+      app: null,
+      auth: null,
+      db: null,
+      initialized: false
+    };
+
+    function loadFirebaseConfigFromStorage() {
+      try {
+        const raw = localStorage.getItem(FIREBASE_STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && saved.config && saved.config.apiKey && saved.config.projectId) {
+          fbRuntime.config = saved.config;
+          fbRuntime.apiBaseUrl = saved.apiBaseUrl || "";
+        }
+      } catch (err) {
+        console.warn("Firebase config load error:", err);
+      }
+    }
+
+    function saveFirebaseConfigToStorage(cfg, apiUrl) {
+      localStorage.setItem(FIREBASE_STORAGE_KEY, JSON.stringify({
+        config: cfg,
+        apiBaseUrl: apiUrl || ""
+      }));
+    }
+
+    function clearFirebaseConfigStorage() {
+      localStorage.removeItem(FIREBASE_STORAGE_KEY);
+      fbRuntime.config = null;
+      fbRuntime.apiBaseUrl = "";
+      fbRuntime.initialized = false;
+      updateFirebaseStatusUI();
+    }
+
+    function updateFirebaseStatusUI() {
+      const badge = document.getElementById("fbStatusBadge");
+      const navLabel = document.getElementById("navFirebaseLabel");
+      if (!badge) return;
+
+      if (fbRuntime.initialized && fbRuntime.config) {
+        badge.textContent = `Connected: ${fbRuntime.config.projectId}`;
+        badge.className = "firebase-status-pill connected";
+        if (navLabel) navLabel.textContent = "Firebase ✓";
+      } else if (fbRuntime.config && fbRuntime.config.projectId) {
+        badge.textContent = `Configured (${fbRuntime.config.projectId}) - Initializing...`;
+        badge.className = "firebase-status-pill";
+        if (navLabel) navLabel.textContent = "Firebase";
+      } else {
+        badge.textContent = "Not Configured (Demo Mode)";
+        badge.className = "firebase-status-pill";
+        if (navLabel) navLabel.textContent = "Firebase";
+      }
+    }
+
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        const existing = document.querySelector(`script[src="${src}"]`);
+        if (existing) {
+          if (existing.dataset.loaded === "true") return resolve();
+          existing.addEventListener("load", () => resolve());
+          existing.addEventListener("error", () => reject(new Error("Failed to load " + src)));
+          return;
+        }
+        const script = document.createElement("script");
+        script.src = src;
+        script.async = true;
+        script.onload = () => {
+          script.dataset.loaded = "true";
+          resolve();
+        };
+        script.onerror = () => reject(new Error("Failed to load " + src));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function initFirebaseSDK(showSuccessToast = false) {
+      updateFirebaseStatusUI();
+      if (!fbRuntime.config || !fbRuntime.config.apiKey || !fbRuntime.config.projectId) {
+        return false;
+      }
+
+      try {
+        const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+        await loadScriptOnce(`${base}/firebase-app-compat.js`);
+        await loadScriptOnce(`${base}/firebase-auth-compat.js`);
+        await loadScriptOnce(`${base}/firebase-firestore-compat.js`);
+
+        if (!window.firebase.apps.length) {
+          fbRuntime.app = window.firebase.initializeApp(fbRuntime.config);
+        } else {
+          fbRuntime.app = window.firebase.app();
+        }
+        fbRuntime.auth = window.firebase.auth();
+        fbRuntime.db = window.firebase.firestore();
+        fbRuntime.initialized = true;
+        updateFirebaseStatusUI();
+
+        // Listen to live Firebase Auth state if available
+        fbRuntime.auth.onAuthStateChanged(async (user) => {
+          if (user) {
+            state.session = {
+              name: user.displayName || (user.email ? user.email.split("@")[0] : "Customer"),
+              email: user.email || "",
+              mobile: state.session && state.session.mobile ? state.session.mobile : ""
+            };
+            saveSessionToStorage();
+            updateAccountHeaderLabel();
+            await syncFirestoreUserOrders(user.uid);
+          }
+        });
+
+        await syncFirestoreProducts();
+        if (showSuccessToast) {
+          showToast(`Firebase connected to project "${fbRuntime.config.projectId}".`);
+        }
+        return true;
+      } catch (err) {
+        console.error("Firebase initialization failed:", err);
+        showToast("Firebase SDK load error. Check your config keys and internet connection.");
+        updateFirebaseStatusUI();
+        return false;
+      }
+    }
+
+    async function syncFirestoreProducts() {
+      if (!fbRuntime.initialized || !fbRuntime.db) return;
+      try {
+        const snap = await fbRuntime.db.collection("products").get();
+        if (!snap.empty) {
+          const cloudProducts = [];
+          snap.forEach(doc => {
+            const d = doc.data();
+            if (d && d.name && typeof d.sellingPrice === "number") {
+              cloudProducts.push({
+                id: doc.id,
+                name: d.name,
+                category: d.category || "All Products",
+                description: d.description || "",
+                originalPrice: Number(d.originalPrice || d.sellingPrice),
+                sellingPrice: Number(d.sellingPrice),
+                rating: Number(d.rating || 4.5),
+                stock: Number(d.stock ?? 0),
+                image: d.image || ""
+              });
+            }
+          });
+          if (cloudProducts.length > 0) {
+            state.products = cloudProducts;
+            renderProducts();
+          }
+        }
+      } catch (err) {
+        console.warn("Firestore products sync skipped/denied:", err.message);
+      }
+    }
+
+    async function syncFirestoreUserOrders(uid) {
+      if (!fbRuntime.initialized || !fbRuntime.db || !uid) return;
+      try {
+        const snap = await fbRuntime.db.collection("orders").where("userId", "==", uid).get();
+        if (!snap.empty) {
+          const cloudOrders = [];
+          snap.forEach(doc => cloudOrders.push(doc.data()));
+          if (cloudOrders.length > 0) {
+            state.orders = cloudOrders;
+            saveOrdersToStorage();
+            renderCustomerOrders();
+          }
+        }
+      } catch (err) {
+        console.warn("Firestore orders sync skipped/denied:", err.message);
+      }
+    }
+
+    function populateFirebaseFormFields() {
+      const c = fbRuntime.config || {};
+      document.getElementById("fbApiKey").value = c.apiKey || "";
+      document.getElementById("fbAuthDomain").value = c.authDomain || "";
+      document.getElementById("fbProjectId").value = c.projectId || "";
+      document.getElementById("fbStorageBucket").value = c.storageBucket || "";
+      document.getElementById("fbMessagingSenderId").value = c.messagingSenderId || "";
+      document.getElementById("fbAppId").value = c.appId || "";
+      document.getElementById("fbBackendApiUrl").value = fbRuntime.apiBaseUrl || "";
+    }
+
+    function openFirebaseView() {
+      populateFirebaseFormFields();
+      updateFirebaseStatusUI();
+      switchView("viewFirebase");
+    }
+
+    function bindFirebaseEvents() {
+      document.getElementById("navFirebaseBtn").addEventListener("click", openFirebaseView);
+      document.getElementById("backToStoreFromFirebase").addEventListener("click", () => switchView("viewStorefront"));
+
+      document.getElementById("parseFbJsonBtn").addEventListener("click", () => {
+        const raw = document.getElementById("fbJsonPaste").value.trim();
+        if (!raw) {
+          showToast("Paste your Firebase config object or JSON first.");
+          return;
+        }
+        try {
+          // Support both valid JSON and JS object literal like { apiKey: "..." }
+          const normalized = raw
+            .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+            .replace(/'/g, '"')
+            .replace(/,\s*}/g, "}");
+          const obj = JSON.parse(normalized);
+          if (obj.apiKey) document.getElementById("fbApiKey").value = obj.apiKey;
+          if (obj.authDomain) document.getElementById("fbAuthDomain").value = obj.authDomain;
+          if (obj.projectId) document.getElementById("fbProjectId").value = obj.projectId;
+          if (obj.storageBucket) document.getElementById("fbStorageBucket").value = obj.storageBucket;
+          if (obj.messagingSenderId) document.getElementById("fbMessagingSenderId").value = obj.messagingSenderId;
+          if (obj.appId) document.getElementById("fbAppId").value = obj.appId;
+          showToast("Firebase config fields populated.");
+        } catch (err) {
+          showToast("Could not parse config text. Check quotes and braces.");
+        }
+      });
+
+      document.getElementById("firebaseConfigForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const apiKey = document.getElementById("fbApiKey").value.trim();
+        const authDomain = document.getElementById("fbAuthDomain").value.trim();
+        const projectId = document.getElementById("fbProjectId").value.trim();
+        const storageBucket = document.getElementById("fbStorageBucket").value.trim();
+        const messagingSenderId = document.getElementById("fbMessagingSenderId").value.trim();
+        const appId = document.getElementById("fbAppId").value.trim();
+        const apiUrl = document.getElementById("fbBackendApiUrl").value.trim();
+
+        if (!apiKey || !projectId) {
+          showToast("Firebase API Key and Project ID are required.");
+          return;
+        }
+
+        const cfg = {
+          apiKey,
+          authDomain: authDomain || `${projectId}.firebaseapp.com`,
+          projectId,
+          storageBucket: storageBucket || `${projectId}.appspot.com`,
+          messagingSenderId,
+          appId
+        };
+
+        fbRuntime.config = cfg;
+        fbRuntime.apiBaseUrl = apiUrl;
+        saveFirebaseConfigToStorage(cfg, apiUrl);
+        await initFirebaseSDK(true);
+      });
+
+      document.getElementById("clearFbConfigBtn").addEventListener("click", () => {
+        clearFirebaseConfigStorage();
+        document.getElementById("firebaseConfigForm").reset();
+        showToast("Saved Firebase configuration cleared.");
+      });
+    }
+
+    function initApp() {
+      document.getElementById("footerYear").textContent = new Date().getFullYear();
+      loadStateFromStorage();
+      loadFirebaseConfigFromStorage();
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+      updateAccountHeaderLabel();
+      bindEvents();
+      bindFirebaseEvents();
+      initFirebaseSDK(false);
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
